@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>數獨 · Sudoku · Heribert Lange</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Cinzel:wght@400;600&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#392323; --text:#f0e0d0; --text-muted:#c09080;
+      --accent:#e8a040; --header-bg:#321b1b; --border:rgba(232,160,64,0.25);
+      --red:#8B1A1A; --redbright:#c1272d;
+      --given:#f0e0d0; --user:#e8a040; --conflict:#ff6b6b;
+      --cell:48px; --n:9; --b:3;
+    }
+    *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+    html,body{height:100%;}
+    body{
+      font-family:'Noto Serif TC','Cormorant Garamond',Georgia,serif;
+      background:var(--bg); color:var(--text);
+      min-height:100vh; display:flex; flex-direction:column; overflow-x:hidden;
+    }
+    body::before{
+      content:''; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.4;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    .topbar{
+      position:relative; z-index:10; background:var(--header-bg);
+      border-bottom:2px solid var(--red);
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:10px 18px; flex-wrap:wrap;
+    }
+    .brand{display:flex; align-items:center; gap:12px;}
+    .brand .diamond{width:8px; height:8px; background:var(--accent); transform:rotate(45deg);}
+    .brand h1{font-family:'Cinzel','Noto Serif TC',serif; font-weight:600; color:var(--accent); font-size:1.4rem; letter-spacing:4px;}
+    .controls{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+    .btn{
+      font-family:'Cinzel','Noto Serif TC',serif; font-size:0.72rem; letter-spacing:1.2px;
+      color:var(--text-muted); background:transparent; border:1px solid var(--border);
+      border-radius:20px; padding:7px 13px; cursor:pointer;
+      transition:border-color .2s,color .2s,background .2s; white-space:nowrap;
+    }
+    .btn:hover{border-color:var(--accent); color:var(--accent);}
+    .btn.primary{color:var(--header-bg); background:var(--accent); border-color:var(--accent); font-weight:600;}
+    .btn.primary:hover{background:#f2b35a;}
+    .btn.active{color:var(--accent); border-color:var(--accent); background:rgba(232,160,64,0.12);}
+    .btn.noteson{background:var(--accent); color:var(--header-bg); border-color:var(--accent); font-weight:600; box-shadow:0 0 12px rgba(232,160,64,0.55);}
+    .btn:disabled{opacity:.4; cursor:default;}
+    .lang{display:flex; gap:4px;}
+    .lang button{font-family:'Cinzel',serif; font-size:0.7rem; background:transparent; border:1px solid var(--border); color:var(--text-muted); border-radius:6px; padding:5px 9px; cursor:pointer; transition:.2s;}
+    .lang button.active{color:var(--accent); border-color:var(--accent);}
+    .lang button:hover{color:var(--accent);}
+
+    .subbar{
+      position:relative; z-index:9; display:flex; align-items:center; justify-content:center;
+      gap:10px 18px; flex-wrap:wrap; padding:10px 16px;
+      border-bottom:1px solid var(--border); background:rgba(50,27,27,0.5);
+    }
+    .group{display:flex; gap:6px; align-items:center;}
+    .group .label{font-size:0.75rem; color:var(--text-muted); letter-spacing:1px; margin-right:2px;}
+    .stats{display:flex; gap:18px; font-size:0.95rem; color:var(--text-muted);}
+    .stats b{color:var(--text); font-variant-numeric:tabular-nums;}
+
+    .stage{position:relative; z-index:1; flex:1; display:flex; flex-direction:column; align-items:center; gap:14px; padding:16px 8px 22px;}
+
+    .board{
+      display:grid; grid-template-columns:repeat(var(--n),var(--cell));
+      background:rgba(0,0,0,0.25);
+      border:3px solid var(--accent);
+      border-radius:6px; overflow:hidden;
+      box-shadow:0 14px 44px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(0,0,0,0.4);
+    }
+    .cell{
+      width:var(--cell); height:var(--cell);
+      border-top:1px solid rgba(232,160,64,0.16);
+      border-left:1px solid rgba(232,160,64,0.16);
+      display:flex; align-items:center; justify-content:center;
+      position:relative; cursor:pointer; user-select:none;
+      background:rgba(255,255,255,0.012);
+      transition:background .12s;
+    }
+    .cell.bl{border-left:2px solid rgba(232,160,64,0.6);}
+    .cell.bt{border-top:2px solid rgba(232,160,64,0.6);}
+    .cell .v{font-family:'Cinzel','Noto Serif TC',serif; font-size:calc(var(--cell)*0.56); line-height:1;}
+    .cell.given .v{color:var(--given); font-weight:600;}
+    .cell.user .v{color:var(--user);}
+    .cell.hintcell .v{color:#7ec8a0;}
+    .cell.peer{background:rgba(232,160,64,0.06);}
+    .cell.samerow{}
+    .cell.same{background:rgba(232,160,64,0.16);}
+    .cell.sel{background:rgba(232,160,64,0.28); box-shadow:inset 0 0 0 2px var(--accent);}
+    .cell.conflict .v{color:var(--conflict);}
+    .cell.conflict{background:rgba(193,39,45,0.22);}
+    .cell.wrong{background:rgba(193,39,45,0.35); animation:shake .3s;}
+    @keyframes shake{25%{transform:translateX(-2px);}75%{transform:translateX(2px);}}
+    .cell.hintflash .v{color:#7ec8a0; animation:hintblink .5s ease-in-out infinite;}
+    @keyframes hintblink{0%,100%{opacity:1;}50%{opacity:.2;}}
+    .notes{position:absolute; inset:2px; display:grid; grid-template-columns:repeat(var(--b),1fr); grid-template-rows:repeat(var(--b),1fr); pointer-events:none;}
+    .notes span{display:flex; align-items:center; justify-content:center; font-size:calc(var(--cell)*0.30); color:#d9b98a; line-height:1;}
+
+    .board.solved .cell{animation:winpop .55s ease both; animation-delay:calc(var(--rc)*0.025s);}
+    @keyframes winpop{0%{transform:scale(1);}40%{transform:scale(1.14); background:rgba(232,160,64,0.45);}100%{transform:scale(1);}}
+
+    .pad{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; max-width:560px;}
+    .pad button{
+      position:relative; min-width:46px; height:50px; padding:0 6px;
+      font-family:'Cinzel','Noto Serif TC',serif; font-size:1.25rem;
+      background:rgba(50,27,27,0.7); color:var(--accent);
+      border:1px solid var(--border); border-radius:8px; cursor:pointer;
+      transition:transform .1s,border-color .2s,background .2s;
+    }
+    .pad button:hover{border-color:var(--accent); transform:translateY(-2px);}
+    .pad button:active{transform:translateY(0);}
+    .pad button.done{opacity:.32; color:var(--text-muted);}
+    .pad button .rem{position:absolute; right:4px; bottom:2px; font-size:0.55rem; color:var(--text-muted); font-family:'Cormorant Garamond',serif;}
+    .pad button.erase{color:var(--text-muted); font-size:1.2rem;}
+    .pad.notesmode button{border-style:dashed; border-color:rgba(232,160,64,0.5);}
+    .pad.notesmode button:not(.erase){color:#d9b98a; font-size:0.95rem;}
+
+    footer{position:relative; z-index:1; text-align:center; padding:10px; font-size:0.8rem; color:var(--text-muted); opacity:0.75; letter-spacing:1px;}
+    footer a{color:var(--text-muted); text-decoration:underline; text-underline-offset:3px;}
+
+    .overlay{position:fixed; inset:0; z-index:7000; display:none; align-items:center; justify-content:center; flex-direction:column; gap:14px; background:rgba(20,12,12,0.55);}
+    .overlay.show{display:flex;}
+    .spinner{width:46px; height:46px; border:4px solid rgba(232,160,64,0.25); border-top-color:var(--accent); border-radius:50%; animation:spin .8s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .overlay p{color:var(--text); letter-spacing:1px;}
+
+    .winbox{position:fixed; inset:0; z-index:7100; display:none; align-items:center; justify-content:center; flex-direction:column; gap:16px; background:rgba(20,12,12,0.45); text-align:center; padding:20px;}
+    .winbox.show{display:flex;}
+    .winbox .lanterns{font-size:3rem; letter-spacing:14px; animation:bob 1.6s ease-in-out infinite;}
+    @keyframes bob{50%{transform:translateY(-8px);}}
+    .winbox h2{font-family:'Cinzel','Noto Serif TC',serif; color:var(--accent); font-size:2.6rem; letter-spacing:6px; text-shadow:0 3px 18px rgba(0,0,0,0.7);}
+    .winbox p{color:var(--text); font-size:1.15rem;}
+
+    @media(max-width:560px){
+      .brand h1{font-size:1.1rem; letter-spacing:2px;}
+      .btn{padding:6px 10px; font-size:0.66rem;}
+      .pad button{min-width:40px; height:44px; font-size:1.1rem;}
+    }
+
+    /* ---- Anleitung / Kinderschutz ---- */
+    .scrim{position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(20,12,12,0.82);}
+    .scrim.show{display:flex;}
+    #guideModal{z-index:8000;} #medModal{z-index:8200;} #gateModal{z-index:8400;} #hardModal{z-index:8600;}
+    .card{background:var(--header-bg); border:2px solid var(--accent); border-radius:14px; max-width:520px; width:100%; max-height:88vh; overflow:auto; padding:22px; box-shadow:0 18px 60px rgba(0,0,0,.6);}
+    .card h2{font-family:'Cinzel','Noto Serif TC',serif; color:var(--accent); font-size:1.5rem; letter-spacing:2px; margin-bottom:14px; text-align:center;}
+    .card p{color:var(--text); line-height:1.5; margin-bottom:10px;}
+    .card p.center{text-align:center;}
+    .card ol{color:var(--text); line-height:1.55; padding-left:1.4em; display:flex; flex-direction:column; gap:7px;}
+    .card ol li{padding-left:4px;}
+    .card-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px;}
+    .card .btn{font-size:0.8rem; padding:9px 16px;}
+    .parent{margin-top:20px; padding-top:16px; border-top:1px solid var(--border);}
+    .parent-title{font-family:'Cinzel',serif; color:var(--text-muted); font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:8px;}
+    .parent-desc{color:var(--text-muted); font-size:0.85rem; line-height:1.45; margin-bottom:12px;}
+    .parent-time{color:var(--text-muted); font-size:0.8rem; margin-top:12px;}
+    .gateQ{font-family:'Cinzel',serif; color:var(--accent); font-size:2rem; text-align:center; letter-spacing:3px; margin:6px 0 14px;}
+    .gateInput{width:100%; font-size:1.4rem; text-align:center; padding:10px; border-radius:8px; border:1px solid var(--border); background:rgba(0,0,0,.25); color:var(--text); font-family:'Cinzel',serif; -moz-appearance:textfield;}
+    .gateInput:focus{outline:none; border-color:var(--accent);}
+    .gateInput::-webkit-outer-spin-button,.gateInput::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+    .gateErr{color:var(--conflict); text-align:center; font-size:0.85rem; margin-top:8px; visibility:hidden;}
+    #hardCount{font-family:'Cinzel',serif; color:var(--accent); font-size:3rem; letter-spacing:4px; text-align:center; margin:6px 0 4px;}
+    .softbar{position:fixed; left:50%; transform:translateX(-50%); bottom:14px; z-index:6000; display:none; align-items:center; gap:14px; background:var(--header-bg); border:1px solid var(--accent); border-radius:30px; padding:10px 16px 10px 18px; box-shadow:0 8px 30px rgba(0,0,0,.5); max-width:92vw;}
+    .softbar.show{display:flex;}
+    .softbar span{color:var(--text); font-size:0.9rem;}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="diamond"></span><h1 id="t-title">數獨</h1></div>
+    <div class="controls">
+      <button class="btn primary" id="btnNew">新遊戲</button>
+      <button class="btn" id="btnUndo">撤銷</button>
+      <button class="btn" id="btnNotes">筆記</button>
+      <button class="btn" id="btnErase">擦除</button>
+      <button class="btn" id="btnHint">提示</button>
+      <button class="btn" id="btnCheck">檢查</button>
+      <button class="btn" id="btnSound">🔊 Ton</button>
+      <button class="btn" id="btnGuide">Anleitung</button>
+      <span class="lang">
+        <button data-lang="zh" class="active">中文</button>
+        <button data-lang="de">DE</button>
+        <button data-lang="en">EN</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="subbar">
+    <div class="group" id="sizeGroup">
+      <span class="label" id="t-variant">規格</span>
+      <button class="btn" data-size="4">4×4</button>
+      <button class="btn active" data-size="9">9×9</button>
+      <button class="btn" data-size="16">16×16</button>
+    </div>
+    <div class="group" id="diffGroup">
+      <span class="label" id="t-diff">難度</span>
+    </div>
+    <div class="stats">
+      <span><span id="t-time">時間</span>: <b id="time">0:00</b></span>
+      <span><span id="t-mistakes">錯誤</span>: <b id="mistakes">0</b></span>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div id="board" class="board"></div>
+    <div id="pad" class="pad"></div>
+  </div>
+
+  <footer><a href="spiele.html" id="t-platform">⌂ 遊戲室</a> &nbsp;·&nbsp; <a href="../index.html" id="t-back">← 首頁</a> &nbsp;·&nbsp; © 2026 Heribert Lange</footer>
+
+  <div class="overlay" id="overlay"><div class="spinner"></div><p id="t-gen">正在生成謎題 …</p></div>
+  <div class="winbox" id="winbox">
+    <div class="lanterns">🏮 🏮</div>
+    <h2 id="t-win">完成！</h2>
+    <p id="t-winsub">恭喜——全部正確！</p>
+    <button class="btn primary" id="btnWinNew">新遊戲</button>
+  </div>
+
+  <!-- Anleitung -->
+  <div class="scrim" id="guideModal">
+    <div class="card">
+      <h2 id="g-title">Anleitung</h2>
+      <ol id="g-list"></ol>
+      <div class="card-actions">
+        <button class="btn primary" id="btnSpeak">▶ Vorlesen</button>
+        <button class="btn" id="btnGuideClose">Schließen</button>
+      </div>
+      <div class="parent">
+        <div class="parent-title" id="g-parent">Für Erwachsene</div>
+        <div class="parent-desc" id="g-guarddesc"></div>
+        <button class="btn" id="btnGuard">Kinderschutz: AN</button>
+        <div class="parent-time" id="g-elapsed"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mittel-Pause -->
+  <div class="scrim" id="medModal">
+    <div class="card">
+      <h2 id="m-title">Pause!</h2>
+      <p id="m-msg" class="center"></p>
+      <div class="card-actions">
+        <button class="btn primary" id="btnMedContinue"></button>
+        <button class="btn" id="btnMedDisable"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Eltern-Tor -->
+  <div class="scrim" id="gateModal">
+    <div class="card">
+      <h2 id="gate-title">Frage für Erwachsene</h2>
+      <div class="gateQ" id="gateQ"></div>
+      <input class="gateInput" id="gateInput" type="number" inputmode="numeric">
+      <div class="gateErr" id="gateErr"></div>
+      <div class="card-actions">
+        <button class="btn primary" id="btnGateOk">OK</button>
+        <button class="btn" id="btnGateCancel">Zurück</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Harte Sperre -->
+  <div class="scrim" id="hardModal">
+    <div class="card">
+      <h2 id="h-title">Lange genug gespielt!</h2>
+      <p id="h-msg" class="center"></p>
+      <p id="h-count-label" class="center" style="color:var(--text-muted); font-size:.85rem; margin-bottom:0;"></p>
+      <div id="hardCount">30:00</div>
+    </div>
+  </div>
+
+  <!-- Sanftes Banner -->
+  <div class="softbar" id="softBar">
+    <span id="soft-msg"></span>
+    <button class="btn primary" id="btnSoftOk">Alles klar</button>
+  </div>
+
+<script>
+"use strict";
+/* ============================ Übersetzungen ============================ */
+const I18N={
+  zh:{title:"數獨",neu:"新遊戲",undo:"撤銷",notes:"筆記",erase:"擦除",hint:"提示",check:"檢查",sound:"聲音",
+      variant:"規格",diff:"難度",time:"時間",mistakes:"錯誤",win:"完成！",winsub:"恭喜——全部正確！",
+      back:"← 首頁",home:"../home-chi.html",platform:"⌂ 遊戲室",gen:"正在生成謎題 …",
+      levels:["入門","簡單","中等","困難","專家"],
+      guideBtn:"說明",guideTitle:"數獨怎麼玩",close:"關閉",speak:"▶ 朗讀",stopSpeak:"■ 停止",
+      guide:["目標：在所有空格里填上數字。",
+             "每一行、每一列和每一個粗框小宮格里，每個數字都只能出現一次。",
+             "在 9 乘 9 的數獨裡，用的是 1 到 9 這幾個數字。",
+             "點一個空格，然後在下面選擇合適的數字。",
+             "用「筆記」按鈕可以在格子裡寫小小的備註數字。",
+             "「提示」按鈕會短暫顯示某個格子的正確數字——記住它，然後自己填進去。",
+             "「檢查」按鈕會短暫地顯示哪裡填錯了。",
+             "填錯的數字會變紅。當所有格子都正確時，你就贏啦！"],
+      parentTitle:"給家長",
+      guardDesc:"兒童時間保護：1 小時後提示，70 分鐘後暫停，3 小時後鎖定 30 分鐘。解一道算術題即可關閉。",
+      guardOnLbl:"兒童保護：開",guardOffLbl:"兒童保護：關",elapsedLbl:"本次遊戲時長：",
+      softMsg:"你已經玩了一個小時——要不要休息一下？",softOk:"好的",
+      medTitle:"休息時間！",medMsg:"你已經玩了好一會兒了。請休息一下，活動活動身體吧。",
+      medContinue:"大人：繼續玩",medDisable:"關閉兒童保護",
+      hardTitle:"今天玩得夠久啦！",hardMsg:"該好好休息一下了。遊戲將暫停 30 分鐘。",hardCountLbl:"還需等待",
+      gateTitle:"給大人的問題",gateWrong:"不對哦，請再試一次。",gateOk:"確定",gateCancel:"返回"},
+  de:{title:"Sudoku",neu:"Neues Spiel",undo:"Zurück",notes:"Notizen",erase:"Löschen",hint:"Tipp",check:"Prüfen",sound:"Ton",
+      variant:"Größe",diff:"Stufe",time:"Zeit",mistakes:"Fehler",win:"Gelöst!",winsub:"Glückwunsch, alle Felder korrekt!",
+      back:"← Startseite",home:"../index.html",platform:"⌂ Spielezimmer",gen:"Erzeuge Rätsel …",
+      levels:["Sehr leicht","Leicht","Mittel","Schwer","Experte"],
+      guideBtn:"Anleitung",guideTitle:"So spielst du Sudoku",close:"Schließen",speak:"▶ Vorlesen",stopSpeak:"■ Stopp",
+      guide:["Ziel: Fülle alle leeren Felder mit Zahlen.",
+             "In jeder Zeile, jeder Spalte und in jedem dick umrandeten Kästchen muss jede Zahl genau einmal stehen.",
+             "Beim 9 mal 9 Sudoku sind das die Zahlen von 1 bis 9.",
+             "Tippe ein leeres Feld an und wähle unten die passende Zahl.",
+             "Mit dem Knopf Notizen kannst du dir kleine Merkzahlen in ein Feld schreiben.",
+             "Der Knopf Tipp zeigt dir kurz die richtige Zahl für ein Feld, merk sie dir und trag sie selbst ein.",
+             "Der Knopf Prüfen zeigt dir kurz, wo ein Fehler ist.",
+             "Falsche Zahlen leuchten rot. Wenn alle Felder stimmen, hast du gewonnen!"],
+      parentTitle:"Für Erwachsene",
+      guardDesc:"Zeitschutz für Kinder: nach 1 Stunde ein Hinweis, nach 70 Minuten eine Pause, nach 3 Stunden eine 30-Minuten-Sperre. Zum Ausschalten eine Rechenaufgabe lösen.",
+      guardOnLbl:"Kinderschutz: AN",guardOffLbl:"Kinderschutz: AUS",elapsedLbl:"Spielzeit dieser Sitzung:",
+      softMsg:"Du spielst schon eine Stunde. Zeit für eine kleine Pause?",softOk:"Alles klar",
+      medTitle:"Pause!",medMsg:"Du spielst jetzt schon eine ganze Weile. Bitte mach eine Pause und beweg dich ein bisschen.",
+      medContinue:"Erwachsene: weiterspielen",medDisable:"Kinderschutz ausschalten",
+      hardTitle:"Lange genug gespielt!",hardMsg:"Jetzt ist eine längere Pause dran. Das Spiel macht für 30 Minuten zu.",hardCountLbl:"Es geht weiter in",
+      gateTitle:"Frage für Erwachsene",gateWrong:"Das stimmt nicht. Versuch es noch einmal.",gateOk:"OK",gateCancel:"Zurück"},
+  en:{title:"Sudoku",neu:"New Game",undo:"Undo",notes:"Notes",erase:"Erase",hint:"Hint",check:"Check",sound:"Sound",
+      variant:"Size",diff:"Level",time:"Time",mistakes:"Mistakes",win:"Solved!",winsub:"Congratulations, every cell correct!",
+      back:"← Home",home:"../home-eng.html",platform:"⌂ Game Room",gen:"Generating puzzle …",
+      levels:["Very easy","Easy","Medium","Hard","Expert"],
+      guideBtn:"Guide",guideTitle:"How to play Sudoku",close:"Close",speak:"▶ Read aloud",stopSpeak:"■ Stop",
+      guide:["Goal: fill all the empty squares with numbers.",
+             "In every row, every column and every thick-bordered box, each number must appear exactly once.",
+             "In the 9 by 9 Sudoku these are the numbers 1 to 9.",
+             "Tap an empty square and choose the matching number below.",
+             "The Notes button lets you write small reminder numbers into a square.",
+             "The Hint button briefly shows the correct number for one square, remember it and type it in yourself.",
+             "The Check button briefly shows you where a mistake is.",
+             "Wrong numbers light up red. When every square is correct, you win!"],
+      parentTitle:"For grown-ups",
+      guardDesc:"Time limit for children: a reminder after 1 hour, a break after 70 minutes, a 30-minute lock after 3 hours. Solve a little sum to switch it off.",
+      guardOnLbl:"Child lock: ON",guardOffLbl:"Child lock: OFF",elapsedLbl:"Play time this session:",
+      softMsg:"You've been playing for an hour. Time for a little break?",softOk:"Okay",
+      medTitle:"Break time!",medMsg:"You've been playing for quite a while now. Please take a break and move around a bit.",
+      medContinue:"Grown-ups: keep playing",medDisable:"Turn off child lock",
+      hardTitle:"That's enough for today!",hardMsg:"Time for a longer break. The game will close for 30 minutes.",hardCountLbl:"Back in",
+      gateTitle:"Question for grown-ups",gateWrong:"That's not right. Please try again.",gateOk:"OK",gateCancel:"Back"}
+};
+let lang=localStorage.getItem("sdk_lang")||"de"; if(!I18N[lang]) lang="de";
+let hintCell=-1, hintLockUntil=0, hintTimer=null, hintCdTimer=null;
+
+/* ============================ Generator (eindeutige Lösung) ============================ */
+// Schwierigkeit = Anzahl entfernter Felder pro Größe & Stufe
+const REMOVE={ 4:[6,8,9,10,11], 9:[36,42,46,50,54], 16:[96,116,136,154,172] };
+const BUDGET={ 4:600, 9:1500, 16:4500 };          // Zeitbudget fürs Aushöhlen (ms)
+const MAXNODES={ 4:5000, 9:60000, 16:140000 };    // Knoten-Limit pro Eindeutigkeitsprüfung
+
+function popcount(x){ let c=0; while(x){ x&=x-1; c++; } return c; }
+function bitVal(bit){ return 31-Math.clz32(bit); }
+
+function fullSolution(N){
+  const b=Math.round(Math.sqrt(N)), FULL=((1<<(N+1))-1)&~1;
+  const g=new Int8Array(N*N);
+  const rows=new Int32Array(N), cols=new Int32Array(N), box=new Int32Array(N);
+  const boxOf=(r,c)=>((r/b|0)*b)+(c/b|0);
+  function solve(){
+    // MRV-Zelle suchen
+    let best=-1,bestCand=0,bestCnt=99;
+    for(let i=0;i<N*N;i++){ if(g[i]) continue;
+      const r=i/N|0,c=i%N, used=rows[r]|cols[c]|box[boxOf(r,c)];
+      const cand=FULL&~used, cnt=popcount(cand);
+      if(cnt===0) return false;
+      if(cnt<bestCnt){ bestCnt=cnt; best=i; bestCand=cand; if(cnt===1) break; }
+    }
+    if(best===-1) return true;
+    const r=best/N|0,c=best%N,bx=boxOf(r,c);
+    // Kandidaten einsammeln und mischen
+    const cands=[]; let m=bestCand; while(m){ const bit=m&-m; m^=bit; cands.push(bit); }
+    for(let k=cands.length-1;k>0;k--){ const j=Math.random()*(k+1)|0; [cands[k],cands[j]]=[cands[j],cands[k]]; }
+    for(const bit of cands){
+      g[best]=bitVal(bit); rows[r]|=bit; cols[c]|=bit; box[bx]|=bit;
+      if(solve()) return true;
+      g[best]=0; rows[r]&=~bit; cols[c]&=~bit; box[bx]&=~bit;
+    }
+    return false;
+  }
+  solve();
+  return g;
+}
+
+function countSolutions(grid,N,limit,maxNodes){
+  const b=Math.round(Math.sqrt(N)), FULL=((1<<(N+1))-1)&~1;
+  const g=Int8Array.from(grid);
+  const rows=new Int32Array(N), cols=new Int32Array(N), box=new Int32Array(N);
+  const boxOf=(r,c)=>((r/b|0)*b)+(c/b|0);
+  for(let i=0;i<N*N;i++){ if(g[i]){ const r=i/N|0,c=i%N,bit=1<<g[i]; rows[r]|=bit; cols[c]|=bit; box[boxOf(r,c)]|=bit; } }
+  let count=0, nodes=0, aborted=false;
+  function solve(){
+    if(++nodes>maxNodes){ aborted=true; return; }
+    let best=-1,bestCand=0,bestCnt=99;
+    for(let i=0;i<N*N;i++){ if(g[i]) continue;
+      const r=i/N|0,c=i%N, used=rows[r]|cols[c]|box[boxOf(r,c)];
+      const cand=FULL&~used, cnt=popcount(cand);
+      if(cnt===0) return;
+      if(cnt<bestCnt){ bestCnt=cnt; best=i; bestCand=cand; if(cnt===1) break; }
+    }
+    if(best===-1){ count++; return; }
+    const r=best/N|0,c=best%N,bx=boxOf(r,c);
+    let m=bestCand;
+    while(m){ const bit=m&-m; m^=bit;
+      g[best]=bitVal(bit); rows[r]|=bit; cols[c]|=bit; box[bx]|=bit;
+      solve();
+      g[best]=0; rows[r]&=~bit; cols[c]&=~bit; box[bx]&=~bit;
+      if(aborted||count>=limit) return;
+    }
+  }
+  solve();
+  return aborted?-1:count;
+}
+
+function digHoles(solution,N,targetRemove){
+  const p=Int8Array.from(solution);
+  const order=[...Array(N*N).keys()];
+  for(let k=order.length-1;k>0;k--){ const j=Math.random()*(k+1)|0; [order[k],order[j]]=[order[j],order[k]]; }
+  let removed=0; const t0=performance.now(), budget=BUDGET[N], cap=MAXNODES[N];
+  for(const i of order){
+    if(removed>=targetRemove) break;
+    if(performance.now()-t0>budget) break;
+    const sv=p[i]; p[i]=0;
+    if(countSolutions(p,N,2,cap)===1) removed++;
+    else p[i]=sv;
+  }
+  return p;
+}
+
+/* ============================ Zustand ============================ */
+let N=9,B=3,level=1;                 // aktuelle Größe / Stufe (level 0..4)
+let solution=null, given=null, grid=null, notes=null;
+let sel=-1, notesMode=false, mistakes=0, seconds=0, timer=null, started=false, solved=false;
+let undoStack=[];
+
+function symbols(n){ const a=[]; for(let v=1;v<=n;v++) a.push(v<=9?String(v):String.fromCharCode(64+(v-9))); return a; }
+let SYM=symbols(9);
+function symFor(v){ return v<=9?String(v):String.fromCharCode(64+(v-9)); }
+function valOfKey(k){
+  if(k>="1"&&k<="9") return +k;
+  const u=k.toUpperCase();
+  if(u>="A"&&u<="G"){ const v=9+(u.charCodeAt(0)-64); return v<=N?v:0; }
+  return 0;
+}
+
+/* ============================ Erzeugen / Start ============================ */
+function startNew(size,lvl){
+  N=size; B=Math.round(Math.sqrt(N)); level=lvl; SYM=symbols(N);
+  document.documentElement.style.setProperty("--n",N);
+  document.documentElement.style.setProperty("--b",B);
+  showOverlay();
+  setTimeout(()=>{
+    solution=fullSolution(N);
+    const puzzle=digHoles(solution,N,REMOVE[N][level]);
+    grid=Int8Array.from(puzzle);
+    given=Array.from(puzzle,v=>v!==0);
+    notes=new Int32Array(N*N);
+    sel=-1; mistakes=0; seconds=0; started=false; solved=false; notesMode=false; undoStack=[];
+    resetHint();
+    stopTimer(); updateClock();
+    hideOverlay(); hideWin();
+    layout(); render(); save();
+    syncToolbar();
+  },30);
+}
+
+/* ============================ Persistenz ============================ */
+function save(){
+  if(solved) return;
+  try{
+    localStorage.setItem("sdk_state",JSON.stringify({
+      N,level,seconds,mistakes,started,
+      solution:Array.from(solution), given, grid:Array.from(grid), notes:Array.from(notes)
+    }));
+  }catch(e){}
+}
+function load(){
+  try{
+    const o=JSON.parse(localStorage.getItem("sdk_state")||"null");
+    if(!o||!o.grid) return false;
+    N=o.N; B=Math.round(Math.sqrt(N)); level=o.level; SYM=symbols(N);
+    solution=Int8Array.from(o.solution); given=o.given; grid=Int8Array.from(o.grid);
+    notes=Int32Array.from(o.notes); seconds=o.seconds||0; mistakes=o.mistakes||0; started=o.started;
+    sel=-1; solved=false; undoStack=[];
+    document.documentElement.style.setProperty("--n",N);
+    document.documentElement.style.setProperty("--b",B);
+    return true;
+  }catch(e){ return false; }
+}
+
+/* ============================ Layout / Rendering ============================ */
+const board=document.getElementById("board");
+const pad=document.getElementById("pad");
+
+function layout(){
+  const topbar=document.querySelector(".topbar").offsetHeight;
+  const subbar=document.querySelector(".subbar").offsetHeight;
+  const foot=document.querySelector("footer").offsetHeight;
+  const padH=N<=9?120:170;
+  const availH=window.innerHeight-topbar-subbar-foot-padH-70;
+  const availW=Math.min(window.innerWidth-20, N<=4?360:(N<=9?560:680));
+  let cell=Math.floor(Math.min(availW,availH)/N);
+  cell=Math.max(N<=9?28:18, Math.min(cell, 64));
+  document.documentElement.style.setProperty("--cell",cell+"px");
+}
+
+function unitShared(i,j){
+  if(j<0) return false;
+  const ri=i/N|0,ci=i%N,rj=j/N|0,cj=j%N;
+  if(ri===rj||ci===cj) return true;
+  return (ri/B|0)===(rj/B|0) && (ci/B|0)===(cj/B|0);
+}
+function conflicts(){
+  const bad=new Uint8Array(N*N);
+  for(let i=0;i<N*N;i++){ const v=grid[i]; if(!v) continue;
+    const r=i/N|0,c=i%N;
+    for(let k=0;k<N;k++){
+      const rowI=r*N+k, colI=k*N+c;
+      if(rowI!==i && grid[rowI]===v){ bad[i]=1; bad[rowI]=1; }
+      if(colI!==i && grid[colI]===v){ bad[i]=1; bad[colI]=1; }
+    }
+    const br=(r/B|0)*B, bc=(c/B|0)*B;
+    for(let dr=0;dr<B;dr++) for(let dc=0;dc<B;dc++){
+      const j=(br+dr)*N+(bc+dc);
+      if(j!==i && grid[j]===v){ bad[i]=1; bad[j]=1; }
+    }
+  }
+  return bad;
+}
+
+function render(){
+  const bad=conflicts();
+  const selVal=sel>=0?grid[sel]:0;
+  board.innerHTML="";
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<N*N;i++){
+    const r=i/N|0,c=i%N;
+    const cell=document.createElement("div");
+    let cls="cell";
+    if(c%B===0&&c>0) cls+=" bl";
+    if(r%B===0&&r>0) cls+=" bt";
+    if(given[i]) cls+=" given"; else if(grid[i]) cls+=" user";
+    if(i===sel) cls+=" sel"; else if(unitShared(i,sel)) cls+=" peer";
+    if(grid[i]&&selVal&&grid[i]===selVal) cls+=" same";
+    if(bad[i] || (grid[i] && !given[i] && grid[i]!==solution[i])) cls+=" conflict";
+    cell.className=cls;
+    cell.dataset.i=i;
+    cell.style.setProperty("--rc",r+c);
+    if(grid[i]){
+      const s=document.createElement("span"); s.className="v"; s.textContent=symFor(grid[i]); cell.appendChild(s);
+    }else if(i===hintCell){
+      const s=document.createElement("span"); s.className="v"; s.textContent=symFor(solution[i]); cell.appendChild(s); cell.classList.add("hintflash");
+    }else if(notes[i]){
+      const nb=document.createElement("div"); nb.className="notes";
+      for(let v=1;v<=N;v++){ const sp=document.createElement("span"); if(notes[i]&(1<<v)) sp.textContent=symFor(v); nb.appendChild(sp); }
+      cell.appendChild(nb);
+    }
+    frag.appendChild(cell);
+  }
+  board.appendChild(frag);
+  renderPad();
+  updateStats();
+}
+
+function renderPad(){
+  const remaining={}; for(let v=1;v<=N;v++) remaining[v]=N;
+  for(let i=0;i<N*N;i++) if(grid[i]) remaining[grid[i]]--;
+  pad.innerHTML="";
+  for(let v=1;v<=N;v++){
+    const b=document.createElement("button");
+    b.dataset.v=v; b.textContent=symFor(v);
+    if(remaining[v]<=0) b.className="done";
+    const rem=document.createElement("span"); rem.className="rem"; rem.textContent=remaining[v]>0?remaining[v]:""; b.appendChild(rem);
+    pad.appendChild(b);
+  }
+  const er=document.createElement("button"); er.className="erase"; er.dataset.v="0"; er.textContent="⌫"; pad.appendChild(er);
+}
+
+function updateStats(){
+  document.getElementById("mistakes").textContent=mistakes;
+  document.getElementById("btnUndo").disabled=undoStack.length===0;
+  const bn=document.getElementById("btnNotes");
+  bn.classList.toggle("noteson",notesMode);
+  bn.textContent=(notesMode?"✎ ":"")+I18N[lang].notes;
+  pad.classList.toggle("notesmode",notesMode);
+}
+
+/* ============================ Eingabe / Spiellogik ============================ */
+function ensureTimer(){ if(!started){ started=true; startTimer(); } }
+
+// Ist der 3×3-Block (allg. B×B) dieser Zelle vollständig und korrekt?
+function boxComplete(cellIdx){
+  const r=cellIdx/N|0, c=cellIdx%N, br=(r/B|0)*B, bc=(c/B|0)*B;
+  for(let dr=0;dr<B;dr++) for(let dc=0;dc<B;dc++){ const k=(br+dr)*N+(bc+dc); if(grid[k]!==solution[k]) return false; }
+  return true;
+}
+
+function place(v){
+  if(sel<0||given[sel]||solved) return;
+  ensureTimer();
+  if(notesMode){
+    if(v===0){ undoStack.push({i:sel,g:grid[sel],n:notes[sel]}); notes[sel]=0; }
+    else { undoStack.push({i:sel,g:grid[sel],n:notes[sel]}); grid[sel]=0; notes[sel]^=(1<<v); }
+    render(); save(); return;
+  }
+  undoStack.push({i:sel,g:grid[sel],n:notes[sel]});
+  let wrong=false, correctPlaced=false;
+  if(v===0){ grid[sel]=0; notes[sel]=0; }
+  else{
+    grid[sel]=v; notes[sel]=0;
+    if(v!==solution[sel]){ mistakes++; wrong=true; }
+    else correctPlaced=true;
+  }
+  const cell=sel;
+  render(); save();
+  const won=checkWin();
+  if(wrong) sfx("error");
+  else if(won) sfx("win");
+  else if(correctPlaced && boxComplete(cell)) sfx("box");
+}
+
+function erase(){ place(0); }
+
+function undo(){
+  if(!undoStack.length) return;
+  const m=undoStack.pop();
+  grid[m.i]=m.g; notes[m.i]=m.n; sel=m.i;
+  render(); save();
+}
+
+function hint(){
+  if(solved) return;
+  if(Date.now()<hintLockUntil) return;
+  // Feld wählen: bevorzugt das ausgewählte leere Feld, sonst ein zufälliges leeres
+  let cell=(sel>=0 && !given[sel] && !grid[sel])?sel:-1;
+  if(cell<0){ const empties=[]; for(let i=0;i<N*N;i++) if(!given[i]&&!grid[i]) empties.push(i); if(!empties.length) return; cell=empties[Math.random()*empties.length|0]; }
+  ensureTimer();
+  // Lösung nur kurz zeigen (2 s), NICHT eintragen — Kind merkt sie sich und tippt selbst
+  hintCell=cell; render();
+  clearTimeout(hintTimer);
+  hintTimer=setTimeout(()=>{ hintCell=-1; render(); },2000);
+  startHintCooldown();
+}
+function startHintCooldown(){
+  hintLockUntil=Date.now()+10000;   // 10 s Sperre gegen Durchspammen
+  const b=document.getElementById("btnHint");
+  clearTimeout(hintCdTimer);
+  const tick=()=>{
+    const rem=Math.ceil((hintLockUntil-Date.now())/1000);
+    if(rem<=0){ b.disabled=false; b.textContent=I18N[lang].hint; return; }
+    b.disabled=true; b.textContent=I18N[lang].hint+" "+rem+"s";
+    hintCdTimer=setTimeout(tick,250);
+  };
+  tick();
+}
+function resetHint(){
+  hintCell=-1; hintLockUntil=0;
+  clearTimeout(hintTimer); clearTimeout(hintCdTimer);
+  const b=document.getElementById("btnHint"); if(b){ b.disabled=false; b.textContent=I18N[lang].hint; }
+}
+
+function check(){
+  const cells=board.children;
+  for(let i=0;i<N*N;i++){ if(grid[i]&&!given[i]&&grid[i]!==solution[i]) cells[i].classList.add("wrong"); }
+  setTimeout(()=>{ for(const c of cells) c.classList.remove("wrong"); },1100);
+}
+
+function checkWin(){
+  for(let i=0;i<N*N;i++) if(grid[i]!==solution[i]) return false;
+  solved=true; stopTimer();
+  board.classList.add("solved");
+  setTimeout(()=>document.getElementById("winbox").classList.add("show"),N<=9?700:500);
+  try{ localStorage.removeItem("sdk_state"); }catch(e){}
+  return true;
+}
+
+function moveSel(dr,dc){
+  if(sel<0){ sel=0; render(); return; }
+  let r=sel/N|0,c=sel%N;
+  r=(r+dr+N)%N; c=(c+dc+N)%N; sel=r*N+c; render();
+}
+
+/* ============================ Ton (erzeugt, kein Download) ============================ */
+let actx=null, soundOn=(localStorage.getItem("sdk_sound")!=="0");
+function ensureAudio(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(actx&&actx.state==="suspended") actx.resume(); }
+function tone(freq,start,dur,vol,type){
+  const o=actx.createOscillator(), g=actx.createGain();
+  o.type=type||"sine"; o.frequency.value=freq;
+  const t0=actx.currentTime+start;
+  g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(vol,t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0+dur+0.03);
+}
+function sfx(kind){
+  if(!soundOn) return; ensureAudio(); if(!actx) return;
+  if(kind==="box"){ [523.25,659.25,783.99].forEach((f,i)=>tone(f,i*0.08,0.26,0.13)); }
+  else if(kind==="win"){ [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,i*0.12,0.55,0.15)); tone(783.99,0.6,0.7,0.10); }
+  else if(kind==="error"){ tone(311,0,0.16,0.11,"triangle"); tone(233,0.12,0.24,0.11,"triangle"); }
+}
+function toggleSound(){
+  soundOn=!soundOn; localStorage.setItem("sdk_sound",soundOn?"1":"0");
+  const b=document.getElementById("btnSound");
+  b.textContent=(soundOn?"🔊 ":"🔈 ")+I18N[lang].sound;
+  b.classList.toggle("active",soundOn);
+  if(soundOn){ ensureAudio(); sfx("box"); }
+}
+
+/* ============================ Uhr ============================ */
+function startTimer(){ stopTimer(); timer=setInterval(()=>{ seconds++; updateClock(); if(seconds%5===0) save(); },1000); }
+function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
+function updateClock(){ const m=seconds/60|0,s=seconds%60; document.getElementById("time").textContent=m+":"+String(s).padStart(2,"0"); }
+
+/* ============================ Overlays ============================ */
+function showOverlay(){ document.getElementById("t-gen").textContent=I18N[lang].gen; document.getElementById("overlay").classList.add("show"); }
+function hideOverlay(){ document.getElementById("overlay").classList.remove("show"); }
+function hideWin(){ document.getElementById("winbox").classList.remove("show"); board.classList.remove("solved"); }
+
+/* ============================ Sprache / Stufen ============================ */
+function buildDiffButtons(){
+  const g=document.getElementById("diffGroup");
+  [...g.querySelectorAll("button")].forEach(b=>b.remove());
+  I18N[lang].levels.forEach((name,idx)=>{
+    const b=document.createElement("button");
+    b.className="btn"+(idx===level?" active":""); b.dataset.level=idx; b.textContent=name;
+    b.addEventListener("click",()=>startNew(N,idx));
+    g.appendChild(b);
+  });
+}
+function applyLang(){
+  const t=I18N[lang];
+  document.documentElement.lang=lang;
+  document.getElementById("t-title").textContent=t.title;
+  document.getElementById("btnNew").textContent=t.neu;
+  document.getElementById("btnWinNew").textContent=t.neu;
+  document.getElementById("btnUndo").textContent=t.undo;
+  document.getElementById("btnNotes").textContent=t.notes;
+  document.getElementById("btnErase").textContent=t.erase;
+  document.getElementById("btnHint").textContent=t.hint;
+  document.getElementById("btnCheck").textContent=t.check;
+  const bs=document.getElementById("btnSound"); bs.textContent=(soundOn?"🔊 ":"🔈 ")+t.sound; bs.classList.toggle("active",soundOn);
+  document.getElementById("t-variant").textContent=t.variant;
+  document.getElementById("t-diff").textContent=t.diff;
+  document.getElementById("t-time").textContent=t.time;
+  document.getElementById("t-mistakes").textContent=t.mistakes;
+  document.getElementById("t-win").textContent=t.win;
+  document.getElementById("t-winsub").textContent=t.winsub;
+  document.getElementById("t-gen").textContent=t.gen;
+  const back=document.getElementById("t-back"); back.textContent=t.back; back.href=t.home;
+  document.getElementById("t-platform").textContent=t.platform;
+  document.getElementById("btnGuide").textContent=t.guideBtn;
+  applyGuardLang(); stopNarration();
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+  buildDiffButtons();
+  updateStats();
+}
+
+function syncToolbar(){
+  document.querySelectorAll("#sizeGroup button").forEach(b=>b.classList.toggle("active",+b.dataset.size===N));
+  document.querySelectorAll("#diffGroup button").forEach(b=>b.classList.toggle("active",+b.dataset.level===level));
+}
+
+/* ============================ Verdrahtung ============================ */
+board.addEventListener("pointerdown",e=>{ const c=e.target.closest(".cell"); if(!c) return; sel=+c.dataset.i; render(); });
+pad.addEventListener("pointerdown",e=>{ const b=e.target.closest("button"); if(!b) return; place(+b.dataset.v); });
+document.getElementById("btnNew").addEventListener("click",()=>startNew(N,level));
+document.getElementById("btnWinNew").addEventListener("click",()=>{ hideWin(); startNew(N,level); });
+document.getElementById("btnUndo").addEventListener("click",undo);
+document.getElementById("btnErase").addEventListener("click",erase);
+document.getElementById("btnHint").addEventListener("click",hint);
+document.getElementById("btnCheck").addEventListener("click",check);
+document.getElementById("btnNotes").addEventListener("click",()=>{ notesMode=!notesMode; updateStats(); });
+document.getElementById("btnSound").addEventListener("click",toggleSound);
+document.querySelectorAll("#sizeGroup button").forEach(b=>b.addEventListener("click",()=>startNew(+b.dataset.size,level)));
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{ lang=b.dataset.lang; localStorage.setItem("sdk_lang",lang); applyLang(); syncToolbar(); }));
+
+document.addEventListener("keydown",e=>{
+  if(document.querySelector(".scrim.show")) return;
+  if(e.key==="ArrowUp"){ e.preventDefault(); moveSel(-1,0); }
+  else if(e.key==="ArrowDown"){ e.preventDefault(); moveSel(1,0); }
+  else if(e.key==="ArrowLeft"){ e.preventDefault(); moveSel(0,-1); }
+  else if(e.key==="ArrowRight"){ e.preventDefault(); moveSel(0,1); }
+  else if(e.key==="Backspace"||e.key==="Delete"||e.key==="0"){ e.preventDefault(); erase(); }
+  else if(e.key==="n"||e.key==="N"){ notesMode=!notesMode; updateStats(); }
+  else{ const v=valOfKey(e.key); if(v){ place(v); } }
+});
+
+let rT=null;
+window.addEventListener("resize",()=>{ clearTimeout(rT); rT=setTimeout(()=>{ if(grid){ layout(); render(); } },120); });
+
+/* ============================ Anleitung / Vorlesen (Aufnahmen: Simon) ============================ */
+const NARR={de:"Sudoku%20DEU.mp3", en:"Sudoku%20ENG.mp3", zh:"Sudoku%20CHI.mp3"};
+let narr=null, playing=false;
+function getNarr(){
+  if(!narr){
+    narr=new Audio();
+    narr.addEventListener("ended",()=>{ playing=false; updateSpeakBtn(); });
+    narr.addEventListener("pause",()=>{ playing=false; updateSpeakBtn(); });
+    narr.addEventListener("error",()=>{ playing=false; const b=document.getElementById("btnSpeak"); if(b) b.style.display="none"; });
+  }
+  return narr;
+}
+function updateSpeakBtn(){
+  const b=document.getElementById("btnSpeak"); if(!b) return;
+  b.style.display=NARR[lang]?"":"none";
+  b.textContent=playing?I18N[lang].stopSpeak:I18N[lang].speak;
+}
+function stopNarration(){ if(narr){ narr.pause(); try{ narr.currentTime=0; }catch(e){} } playing=false; updateSpeakBtn(); }
+function speakGuide(){
+  const a=getNarr();
+  if(playing){ stopNarration(); return; }
+  a.src=NARR[lang]; try{ a.currentTime=0; }catch(e){}
+  const p=a.play();
+  playing=true; updateSpeakBtn();
+  if(p&&p.catch) p.catch(()=>{ playing=false; updateSpeakBtn(); });
+}
+function openGuide(){ updateGuardBtn(); updateElapsed(); updateSpeakBtn(); document.getElementById("guideModal").classList.add("show"); }
+function closeGuide(){ stopNarration(); document.getElementById("guideModal").classList.remove("show"); }
+
+/* ============================ Kinderschutz / Zeitbremse ============================ */
+const SDK={OPEN:"sdk_open_ts",SEEN:"sdk_last_seen",LOCK:"sdk_locked_until",MED:"sdk_med_passed",SOFT:"sdk_soft_done",GUARD:"sdk_guard"};
+const MIN=60000, T_SOFT=60, T_MED=70, T_HARD=180, T_BREAK=30, GAP=30;   // Minuten
+let guardOn=localStorage.getItem(SDK.GUARD)!=="0";                       // Standard: an
+let openTs=Date.now(), guardTimer=null, hardTimer=null;
+
+function sameDay(a,b){ const x=new Date(a),y=new Date(b); return x.getFullYear()===y.getFullYear()&&x.getMonth()===y.getMonth()&&x.getDate()===y.getDate(); }
+function startSession(now){ openTs=now; localStorage.setItem(SDK.OPEN,now); localStorage.removeItem(SDK.MED); localStorage.removeItem(SDK.SOFT); localStorage.removeItem(SDK.LOCK); }
+function updateElapsed(){ const el=document.getElementById("g-elapsed"); if(!el) return; if(!guardOn){ el.textContent=""; return; } el.textContent=I18N[lang].elapsedLbl+" "+Math.floor((Date.now()-openTs)/MIN)+" min"; }
+function updateGuardBtn(){ const b=document.getElementById("btnGuard"); if(!b) return; b.textContent=guardOn?I18N[lang].guardOnLbl:I18N[lang].guardOffLbl; b.classList.toggle("active",guardOn); }
+function applyGuardLang(){
+  const t=I18N[lang];
+  document.getElementById("g-title").textContent=t.guideTitle;
+  const ol=document.getElementById("g-list"); ol.innerHTML=""; t.guide.forEach(s=>{ const li=document.createElement("li"); li.textContent=s; ol.appendChild(li); });
+  document.getElementById("btnGuideClose").textContent=t.close;
+  document.getElementById("g-parent").textContent=t.parentTitle;
+  document.getElementById("g-guarddesc").textContent=t.guardDesc;
+  document.getElementById("m-title").textContent=t.medTitle;
+  document.getElementById("m-msg").textContent=t.medMsg;
+  document.getElementById("btnMedContinue").textContent=t.medContinue;
+  document.getElementById("btnMedDisable").textContent=t.medDisable;
+  document.getElementById("gate-title").textContent=t.gateTitle;
+  document.getElementById("gateErr").textContent=t.gateWrong;
+  document.getElementById("btnGateOk").textContent=t.gateOk;
+  document.getElementById("btnGateCancel").textContent=t.gateCancel;
+  document.getElementById("h-title").textContent=t.hardTitle;
+  document.getElementById("h-msg").textContent=t.hardMsg;
+  document.getElementById("h-count-label").textContent=t.hardCountLbl;
+  document.getElementById("soft-msg").textContent=t.softMsg;
+  document.getElementById("btnSoftOk").textContent=t.softOk;
+  updateGuardBtn(); updateElapsed();
+}
+
+function initGuard(){
+  if(!guardOn) return;
+  const now=Date.now();
+  const lock=+localStorage.getItem(SDK.LOCK)||0;
+  if(lock&&now<lock){ openTs=+localStorage.getItem(SDK.OPEN)||now; localStorage.setItem(SDK.SEEN,now); showHard(lock); startGuardLoop(); return; }
+  const lastSeen=+localStorage.getItem(SDK.SEEN)||0, savedOpen=+localStorage.getItem(SDK.OPEN)||0;
+  if(lock||!savedOpen||(now-lastSeen)>GAP*MIN||!sameDay(savedOpen,now)) startSession(now);   // abgelaufene Sperre = frische Sitzung
+  else openTs=savedOpen;
+  localStorage.setItem(SDK.SEEN,now);
+  startGuardLoop();
+}
+function startGuardLoop(){ guardTick(); if(!guardTimer) guardTimer=setInterval(guardTick,15000); }
+function guardTick(){
+  if(!guardOn) return;
+  const now=Date.now();
+  localStorage.setItem(SDK.SEEN,now);
+  const lock=+localStorage.getItem(SDK.LOCK)||0;
+  if(lock){ if(now<lock){ showHard(lock); return; } startSession(now); document.getElementById("hardModal").classList.remove("show"); if(hardTimer){ clearInterval(hardTimer); hardTimer=null; } }
+  const mins=(now-openTs)/MIN;
+  if(mins>=T_HARD){ triggerHard(now); return; }
+  if(mins>=T_MED&&localStorage.getItem(SDK.MED)!=="1"){ showMedium(); return; }
+  if(mins>=T_SOFT&&localStorage.getItem(SDK.SOFT)!=="1"){ showSoft(); }
+}
+function showSoft(){ document.getElementById("softBar").classList.add("show"); }
+function hideSoft(){ document.getElementById("softBar").classList.remove("show"); }
+function showMedium(){ stopTimer(); hideSoft(); document.getElementById("medModal").classList.add("show"); }
+function hideMedium(){ document.getElementById("medModal").classList.remove("show"); }
+function triggerHard(now){ const until=now+T_BREAK*MIN; localStorage.setItem(SDK.LOCK,until); showHard(until); }
+function showHard(until){
+  stopTimer(); hideSoft(); hideMedium();
+  document.getElementById("gateModal").classList.remove("show");
+  document.getElementById("hardModal").classList.add("show");
+  updateHard(until);
+  if(!hardTimer) hardTimer=setInterval(()=>updateHard(until),1000);
+}
+function updateHard(until){
+  const rem=Math.max(0,Math.ceil((until-Date.now())/1000));
+  if(rem<=0){ clearInterval(hardTimer); hardTimer=null; document.getElementById("hardModal").classList.remove("show"); startSession(Date.now()); return; }
+  document.getElementById("hardCount").textContent=Math.floor(rem/60)+":"+String(rem%60).padStart(2,"0");
+}
+function disableGuard(){
+  guardOn=false; localStorage.setItem(SDK.GUARD,"0");
+  localStorage.removeItem(SDK.LOCK); localStorage.removeItem(SDK.MED); localStorage.removeItem(SDK.SOFT);
+  if(guardTimer){ clearInterval(guardTimer); guardTimer=null; }
+  if(hardTimer){ clearInterval(hardTimer); hardTimer=null; }
+  document.getElementById("hardModal").classList.remove("show"); hideMedium(); hideSoft();
+  updateGuardBtn(); updateElapsed();
+  if(started&&!solved) startTimer();
+}
+function enableGuard(){ guardOn=true; localStorage.setItem(SDK.GUARD,"1"); startSession(Date.now()); updateGuardBtn(); updateElapsed(); startGuardLoop(); }
+
+/* Eltern-Tor (Rechenaufgabe; hart = Mal-Aufgabe) */
+let gateAnswer=0, gateCb=null;
+function askGate(hard,cb){
+  let a,b,ans,q;
+  if(hard){ a=6+(Math.random()*7|0); b=6+(Math.random()*7|0); ans=a*b; q=a+" × "+b+" = ?"; }
+  else{ a=2+(Math.random()*8|0); b=2+(Math.random()*8|0); ans=a+b; q=a+" + "+b+" = ?"; }
+  gateAnswer=ans; gateCb=cb;
+  document.getElementById("gateQ").textContent=q;
+  const inp=document.getElementById("gateInput"); inp.value="";
+  document.getElementById("gateErr").style.visibility="hidden";
+  document.getElementById("gateModal").classList.add("show");
+  setTimeout(()=>inp.focus(),60);
+}
+function gateSubmit(){
+  const inp=document.getElementById("gateInput");
+  if(parseInt(inp.value,10)===gateAnswer){ document.getElementById("gateModal").classList.remove("show"); const cb=gateCb; gateCb=null; if(cb) cb(); }
+  else{ document.getElementById("gateErr").style.visibility="visible"; inp.value=""; inp.focus(); }
+}
+function gateCancel(){ document.getElementById("gateModal").classList.remove("show"); gateCb=null; }
+
+/* Verdrahtung Anleitung / Kinderschutz */
+document.getElementById("btnGuide").addEventListener("click",openGuide);
+document.getElementById("btnGuideClose").addEventListener("click",closeGuide);
+document.getElementById("btnSpeak").addEventListener("click",speakGuide);
+document.getElementById("btnGuard").addEventListener("click",()=>{ if(guardOn) askGate(true,disableGuard); else enableGuard(); });
+document.getElementById("btnSoftOk").addEventListener("click",()=>{ localStorage.setItem(SDK.SOFT,"1"); hideSoft(); });
+document.getElementById("btnMedContinue").addEventListener("click",()=>askGate(false,()=>{ localStorage.setItem(SDK.MED,"1"); hideMedium(); if(started&&!solved) startTimer(); }));
+document.getElementById("btnMedDisable").addEventListener("click",()=>askGate(true,()=>{ disableGuard(); hideMedium(); }));
+document.getElementById("btnGateOk").addEventListener("click",gateSubmit);
+document.getElementById("btnGateCancel").addEventListener("click",gateCancel);
+document.getElementById("gateInput").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); gateSubmit(); } });
+updateSpeakBtn();
+
+/* ============================ Start ============================ */
+applyLang();
+if(load()){ syncToolbar(); applyLang(); syncToolbar(); layout(); render(); if(started) startTimer(); }
+else{ startNew(9,1); }
+initGuard();
+</script>
+</body>
+</html>

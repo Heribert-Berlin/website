@@ -47,11 +47,12 @@
     .sub{text-align:center; color:var(--text-muted); font-size:1.18rem; margin:28px 0 26px; letter-spacing:.5px;}
 
     .grid{
-      display:grid; grid-template-columns:repeat(3, minmax(0, 300px));
+      display:grid; grid-template-columns:repeat(6, minmax(0, 137px));
       gap:26px; justify-content:center;
     }
-    /* Doppelkachel: nimmt zwei Spalten ein, je Zeile also Doppel + Einfach */
-    a.game.wide{grid-column:span 2;}
+    /* Oben die drei schmalen Kacheln in einer Reihe, darunter die beiden Doppelkacheln nebeneinander */
+    a.game{grid-column:span 2;}
+    a.game.wide{grid-column:span 3; order:1;}
     .pic-split{display:flex; gap:12px; align-items:stretch; width:100%; height:100%;}
     .pic-split > .half{flex:1; display:flex; align-items:center; justify-content:center; min-width:0;}
     .pic-split > .half.flags{
@@ -65,11 +66,11 @@
     @media(max-width:1000px){
       /* Zwei Spalten: die Doppelkachel wird wieder einspaltig, sonst bleiben Zeilen halb leer */
       .grid{grid-template-columns:repeat(2, minmax(0, 320px));}
-      a.game.wide{grid-column:span 1;}
+      a.game, a.game.wide{grid-column:span 1;}
     }
     @media(max-width:700px){
       .grid{grid-template-columns:minmax(0, 350px);}
-      a.game.wide{grid-column:span 1;}
+      a.game, a.game.wide{grid-column:span 1;}
     }
     a.game{
       display:flex; flex-direction:column; gap:11px; text-decoration:none;
@@ -98,6 +99,20 @@
       background:
         radial-gradient(circle at 50% 42%, #1d5742 0%, #143a2c 62%, #0e2a20 100%);
     }
+    .pic-sdk{
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255,255,255,0.08), rgba(255,255,255,0) 60%),
+        linear-gradient(160deg, #6b4a2a 0%, #47301b 100%);
+    }
+    .sdkgrid{display:grid; grid-template-columns:repeat(4,34px); grid-template-rows:repeat(4,34px);
+      border:3px solid #e8d6b0; border-radius:6px; background:#f6ecd6; box-shadow:3px 6px 10px rgba(0,0,0,0.5);}
+    .sdkgrid span{display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif;
+      font-size:1.15rem; font-weight:600; color:#5a3d20; border-right:1px solid #cdb68a; border-bottom:1px solid #cdb68a;}
+    .sdkgrid span:nth-child(4n){border-right:none;}
+    .sdkgrid span:nth-child(4n+2){border-right:2px solid #8a6a3e;}
+    .sdkgrid span:nth-child(n+5):nth-child(-n+8){border-bottom:2px solid #8a6a3e;}
+    .sdkgrid span:nth-child(n+13){border-bottom:none;}
+    .sdkgrid span.e{color:transparent;}
     .mjt{position:absolute; width:78px; height:106px; border-radius:11px;
       background:linear-gradient(150deg,#fcf8ec 0%,#efe6cf 60%,#e3d8ba 100%);
       border:1px solid #b6a980;
@@ -319,10 +334,18 @@
         <p id="t-mjDesc">Finde zwei gleiche Tiersteine, die frei liegen, und räume nach und nach den ganzen Stapel ab. Mit einer Anleitung zum Vorlesen.</p>
         <span class="badge" id="t-mjBadge">Für Kinder · PC und Handy · allein</span>
       </a>
+      <a class="game" href="sudoku.html" data-game="sdk">
+        <div class="pic pic-sdk">
+          <div class="sdkgrid" aria-hidden="true"><span>1</span><span class="e">0</span><span>3</span><span>4</span><span class="e">0</span><span>4</span><span class="e">0</span><span>2</span><span>2</span><span class="e">0</span><span>4</span><span class="e">0</span><span>4</span><span>3</span><span class="e">0</span><span>1</span></div>
+        </div>
+        <h2 class="tile-title"><span class="tk" id="t-sdkK">Sudoku</span><span class="tn" id="t-sdkN">Zahlenrätsel</span></h2>
+        <p id="t-sdkDesc">Jede Zahl genau einmal in jeder Reihe, jeder Spalte und jedem Kästchen. Vom kleinen 4×4 für Kinder bis zum großen 16×16, in fünf Stufen. Mit einer Anleitung zum Vorlesen.</p>
+        <span class="badge" id="t-sdkBadge">Für Kinder und Große · PC und Handy · allein</span>
+      </a>
     </div>
   </div>
 
-  <footer><a href="index.html" id="t-arch">← Zum Rundbrief-Archiv</a> &nbsp;·&nbsp; © 2026 Heribert Lange <span class="ver">· v1.3</span></footer>
+  <footer><a href="index.html" id="t-arch">← Zum Rundbrief-Archiv</a> &nbsp;·&nbsp; © 2026 Heribert Lange <span class="ver">· v1.4</span></footer>
 
 <script>
 const I18N = {
@@ -332,6 +355,9 @@ const I18N = {
       mjK:"Mahjong", mjN:"Waldemar",
       mjDesc:"Finde zwei gleiche Tiersteine, die frei liegen, und räume nach und nach den ganzen Stapel ab. Mit einer Anleitung zum Vorlesen.",
       mjBadge:"Für Kinder · PC und Handy · allein",
+      sdkK:"Sudoku", sdkN:"Zahlenrätsel",
+      sdkDesc:"Jede Zahl genau einmal in jeder Reihe, jeder Spalte und jedem Kästchen. Vom kleinen 4×4 für Kinder bis zum großen 16×16, in fünf Stufen. Mit einer Anleitung zum Vorlesen.",
+      sdkBadge:"Für Kinder und Große · PC und Handy · allein",
       solK:"Solitär", solN:"Klondike", sub:"Such dir ein Spiel aus!",
       bau:"Memory · Bauwerke der Welt",
       bauDesc:"Berühmte Bauwerke als Bleistiftzeichnung. Die Karten liegen kreuz und quer übereinander, du musst dir merken, was wo hervorschaut. Neu: auch mit 116 Länderfahnen spielbar.",
@@ -350,6 +376,9 @@ const I18N = {
       mjK:"Mahjong", mjN:"Waldemar",
       mjDesc:"Find two matching animal tiles that lie free, and clear the whole pile bit by bit. With instructions that can be read aloud.",
       mjBadge:"For children · PC and phone · solo",
+      sdkK:"Sudoku", sdkN:"Number Puzzle",
+      sdkDesc:"Every number exactly once in each row, each column and each box. From the small 4×4 for children to the big 16×16, in five levels. With instructions that can be read aloud.",
+      sdkBadge:"For children and grown-ups · PC and phone · solo",
       solK:"Solitaire", solN:"Klondike", sub:"Pick a game!",
       bau:"Memory · Landmarks of the World",
       bauDesc:"Famous landmarks drawn in pencil. The cards lie scattered on top of each other, and you must remember what peeks out where. New: you can also play with 116 country flags.",
@@ -368,6 +397,9 @@ const I18N = {
       mjK:"麻將", mjN:"瓦爾德馬",
       mjDesc:"找出兩塊可以拿走的相同動物牌，一步一步把整堆牌清空。附有可朗讀的遊戲說明。",
       mjBadge:"適合孩子 · 電腦和手機 · 單人",
+      sdkK:"數獨", sdkN:"數字謎題",
+      sdkDesc:"每個數字在每一列、每一行和每個宮格裡都只出現一次。從給孩子的小小 4×4，到大大的 16×16，共有五個難度。附有可朗讀的遊戲說明。",
+      sdkBadge:"適合孩子和大人 · 電腦和手機 · 單人",
       solK:"接龍紙牌", solN:"Klondike", sub:"選一個遊戲吧！",
       bau:"記憶遊戲 · 世界建築",
       bauDesc:"著名建築的鉛筆畫。卡牌層層疊放，你要記住哪張牌從哪裡露出來。新增：也可以用 116 面國旗來玩。",
@@ -405,6 +437,10 @@ function applyLang(){
   $("t-mjN").textContent = t.mjN;
   $("t-mjDesc").textContent = t.mjDesc;
   $("t-mjBadge").textContent = t.mjBadge;
+  $("t-sdkK").textContent = t.sdkK;
+  $("t-sdkN").textContent = t.sdkN;
+  $("t-sdkDesc").textContent = t.sdkDesc;
+  $("t-sdkBadge").textContent = t.sdkBadge;
   $("t-solK").textContent = t.solK;
   $("t-solN").textContent = t.solN;
   $("t-solDesc").textContent = t.solDesc;
@@ -421,6 +457,7 @@ function syncLang(){
     localStorage.setItem("memk_lang", lang);
     localStorage.setItem("mjk_lang", lang);
     localStorage.setItem("sol_lang", lang);
+    localStorage.setItem("sdk_lang", lang);
   }catch(e){}
 }
 

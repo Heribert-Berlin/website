@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Newsletter No. 06 · November 2026 · Heribert Lange</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#212d45; --text:#dce4f0; --text-muted:#8898b0; --accent:#a8c0d8;
+      --header-bg:#1d273a; --border:rgba(168,192,216,0.25); --card:#2a3a58;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:'Cormorant Garamond','Noto Serif TC',Georgia,serif;
+      background:var(--bg); color:var(--text); min-height:100vh; line-height:1.85;
+    }
+    body::before {
+      content:''; position:fixed; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events:none; z-index:0; opacity:0.4;
+    }
+    header {
+      position:relative; z-index:10; background:var(--header-bg);
+      border-bottom:1px solid var(--border); padding:44px 20px 28px; text-align:center;
+    }
+    .header-deco { display:flex; align-items:center; justify-content:center; gap:20px; margin-bottom:16px; }
+    .header-deco-line { flex:1; max-width:120px; height:1px; background:linear-gradient(90deg,transparent,var(--accent)); }
+    .header-deco-line.right { background:linear-gradient(90deg,var(--accent),transparent); }
+    .header-deco-diamond { width:8px; height:8px; background:var(--accent); transform:rotate(45deg); }
+    header h1 { font-family:'Cinzel',serif; font-size:2.2rem; font-weight:400; color:var(--accent); letter-spacing:5px; }
+    header .subtitle { margin-top:10px; font-size:0.78rem; letter-spacing:3px; color:var(--text-muted); text-transform:uppercase; }
+    .lang-switch { display:flex; justify-content:center; gap:10px; margin-top:22px; flex-wrap:wrap; }
+    .lang-switch a, .lang-switch span {
+      padding:6px 16px; border:1px solid var(--border); border-radius:20px;
+      font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:2px;
+      text-decoration:none; color:var(--text-muted); transition:border-color .2s,color .2s;
+    }
+    .lang-switch a:hover { border-color:var(--accent); color:var(--accent); }
+    .lang-switch .active { background:var(--accent); color:var(--header-bg); border-color:var(--accent); }
+    .main { position:relative; z-index:1; padding:56px 28px 40px; max-width:720px; margin:0 auto; }
+    .letter-title { font-family:'Cinzel',serif; font-size:1.7rem; font-weight:400; color:var(--accent); text-align:center; letter-spacing:1px; margin-bottom:10px; }
+    .letter-sub { text-align:center; color:var(--text-muted); font-style:italic; font-size:1.1rem; margin-bottom:14px; }
+    .letter-date { text-align:center; font-size:0.74rem; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); opacity:0.8; margin-bottom:40px; }
+    .letter-body p { font-size:1.12rem; margin-bottom:22px; }
+    .letter-body h2 {
+      font-family:'Cinzel',serif; font-size:1.15rem; font-weight:600; color:var(--accent);
+      letter-spacing:1px; margin:38px 0 14px;
+    }
+    .letter-body a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--border); }
+    .letter-body a:hover { border-bottom-color:var(--accent); }
+    .signature { margin-top:36px; font-style:italic; color:var(--text); }
+    .signature .name { font-family:'Cinzel',serif; font-style:normal; color:var(--accent); letter-spacing:2px; display:block; margin-top:4px; }
+    /* Second letter – subtle lead-in */
+    .section-divider { width:80px; height:1px; background:var(--border); margin:56px auto 38px; }
+    .lead-in {
+      text-align:center; font-style:italic; font-size:1.15rem;
+      color:var(--text-muted); margin:0 0 34px; letter-spacing:0.5px;
+    }
+    .kim-portrait {
+      display:block; width:210px; height:210px; object-fit:cover;
+      border-radius:14px; margin:6px auto 30px;
+      border:1px solid var(--border); box-shadow:0 8px 26px rgba(0,0,0,0.55);
+    }
+    /* Collapsible change log */
+    details.changelog {
+      margin-top:48px; background:var(--card); border:1px solid var(--border);
+      border-radius:10px; padding:0 26px; overflow:hidden;
+    }
+    details.changelog summary {
+      cursor:pointer; list-style:none; padding:22px 0; font-family:'Cinzel',serif;
+      font-size:0.92rem; letter-spacing:2px; color:var(--accent); display:flex;
+      align-items:center; justify-content:space-between;
+    }
+    details.changelog summary::-webkit-details-marker { display:none; }
+    details.changelog summary .chev { transition:transform .25s; font-size:1.1rem; }
+    details.changelog[open] summary .chev { transform:rotate(90deg); }
+    .changelog-inner { padding:4px 0 28px; border-top:1px solid var(--border); }
+    .changelog-inner h3 { font-family:'Cinzel',serif; font-size:0.86rem; color:var(--text); letter-spacing:1px; margin:22px 0 8px; }
+    .changelog-inner ul { list-style:none; padding:0; margin:0 0 4px; }
+    .changelog-inner li { position:relative; padding-left:20px; font-size:1.0rem; color:var(--text-muted); margin-bottom:7px; line-height:1.6; }
+    .changelog-inner li::before { content:'·'; position:absolute; left:6px; color:var(--accent); }
+    .changelog-inner code { font-family:'Courier New',monospace; font-size:0.82rem; color:var(--accent); opacity:0.85; }
+    .back-btn-wrap { text-align:center; margin-top:48px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+    .back-btn {
+      display:inline-block; padding:10px 26px; border:1px solid var(--border); border-radius:22px;
+      color:var(--text-muted); text-decoration:none; font-family:'Cinzel',serif;
+      font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; transition:border-color .2s,color .2s;
+    }
+    .back-btn:hover { border-color:var(--accent); color:var(--accent); }
+    footer { position:relative; z-index:1; border-top:1px solid var(--border); padding:24px; text-align:center; margin-top:56px; }
+    .footer-copy { font-size:0.75rem; color:var(--text-muted); letter-spacing:1px; opacity:0.6; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+    header { animation:fadeUp .6s ease both; }
+    .main { animation:fadeUp .6s ease .1s both; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-deco">
+    <div class="header-deco-line"></div>
+    <div class="header-deco-diamond"></div>
+    <div class="header-deco-line right"></div>
+  </div>
+  <h1>Heribert Lange</h1>
+  <p class="subtitle">Newsletter No. 06</p>
+  <div class="lang-switch">
+    <a href="rundbrief-06.html">Deutsch</a>
+    <span class="active">English</span>
+    <a href="rundbrief-06-chi.html">繁體中文</a>
+  </div>
+</header>
+
+<main class="main">
+  <h2 class="letter-title">News in November 2026</h2>
+  <p class="letter-sub">What has happened on heribert-berlin.de since mid-October</p>
+  <p class="letter-date">November 15, 2026</p>
+
+  <div class="letter-body">
+    <p>Dear readers,</p>
+    <p>in November Waldemar's forest welcomes one more family, and I will tell you what I am writing at the moment. Further down you will meet the other side of the novel for the first time.</p>
+
+    <h2>Waldemar the Owl: volume 09 is here</h2>
+    <p>On November 1st „The Blackbird, Family and the Cherry Tree" was published. Lasse is one of the best singers in the whole forest, his wife Selma builds the nest in a dense hedge, and soon Lotta, Linus and Lale hatch. In passing, children learn why you simply leave a fledgling sitting in the bushes: mum and dad are close by. And at the edge of the forest the wild cherry lays the table for the blackbirds in summer. As always, the video is on my children's channel.</p>
+    <p>The e-books are new as well: volumes 08 and 09 are now both available digitally, for €9.99 at BoD.</p>
+
+    <h2>What comes next</h2>
+    <p>On December 1st volume 10 is published, „The Wolf, Family and the Ash Tree". And after the creative break the audiobook of „Ein letzter Cà phê" continues: part 5 is planned for the end of December.</p>
+    <p>On the season page you can already see all volumes of the first season, up to the deer in November 2027. And the second season now has its face: „Waldemar the Owl and the Animals of the Farm" already has its own page, and the first volume comes out on December 1st, 2027. So Waldemar carries on, from the forest to the farm.</p>
+
+    <h2>From the writing desk</h2>
+    <p>My memoir „Als wäre nichts geschehen" („As If Nothing Had Happened") is growing. The manuscript now has almost 44,800 words on 315 pages. In July it was around 24,000 words, and since November 8th alone about 20,000 have been added. The plan is four volumes of around 250 pages each, to be published in 2027.</p>
+    <p>Alongside this I am writing the sequel to „Ein letzter Cà phê" and a volume about the early history of the Collins and Blumenthal families in the USA.</p>
+
+    <h2>Reader reviews now in three languages</h2>
+    <p>The <a href="../leserstimmen-eng.html">reader reviews</a> of „Ein letzter Cà phê" and of the Pakistan book are now also available in English and Chinese, translated from the German originals.</p>
+
+    <h2>The Asia travelogue, revised</h2>
+    <p>I have gone through all 33 parts of my <a href="../youtube-reise-asien.html">journey to South-East Asia</a> once more, in all 13 languages. The texts are corrected and now have subheadings, and part 25 has a new text about a wedding and a farewell.</p>
+
+    <h2>New in the Game Room: Sudoku</h2>
+    <p>The fifth game is here: Sudoku. Each number may appear only once in every row, every column and every box. Children start with the small 4×4 grid, and anyone who wants more takes 9×9 or even 16×16, each in five levels. Simon reads the instructions aloud, in German, English and Chinese, for everyone who cannot read yet. And as with the other children's games there is a time brake: after an hour a gentle reminder appears, later a break that only adults can lift with a sum.</p>
+    <p>Solitaire has also been given a rescue. If you end up in a dead end in Solitaire, you still learn how many moves ago the game could have been won. New is a button that takes back exactly those moves in one go. The move that cost you the game briefly flashes red. You will find both games in the <a href="spiele.html">Game Room</a>.</p>
+
+    <h2>And as always: pass it on</h2>
+    <p>If you enjoy this newsletter, feel free to forward it. Anyone can sign up on the <a href="../newsletter.html">sign-up page</a>. And if you would like to tell me something, simply reply to this email, I read every answer.</p>
+
+    <p class="signature">Thank you for being here. Until next time!<br>
+      Yours,
+      <span class="name">Heribert Lange</span>
+    </p>
+  </div>
+
+  <div class="section-divider"></div>
+  <p class="lead-in">And now we change sides …</p>
+
+  <h2 class="letter-title">May I introduce our villain:<br>Bernhardt „Ben" Bogardt</h2>
+  <p class="letter-sub">A letter to my readers</p>
+  <img class="kim-portrait" src="Ben%20Bogardt.jpg" alt="Bernhardt Ben Bogardt, portrait">
+
+  <div class="letter-body">
+    <p>Dear readers,</p>
+    <p>for five letters I have introduced you to people on Kim's side: the agency from the basement to the third floor and Kim's Grand Prize from Mũi Né. Today I change sides. Every Bond needs his adversary, and Kim's adversary is called Bernhardt Bogardt. Everyone just calls him Ben or Boss.</p>
+    <p>He comes into the case through his wife. Anna Wilhelmina Bogardt is more than tired of this marriage and asks the agency for discreet but effective help. Olga searches the internet for her husband and finds almost nothing. A mogul of the pharmaceutical industry, largely without a blemish, a few pub brawls and a remarkable number of parking tickets, all paid. On top of that, donations to kindergartens and hospitals, well covered by the press. A philanthropist straight out of the textbook.</p>
+    <p>That is exactly how Ben sees himself. His desk stands on a raised platform, of course, so that everyone can see who is in charge here. He puffs on a cigar and tries to blow smoke rings. He is not as good at the rings as Pete, the cat from the comics, but then he is no comic figure either. He makes medicines, he helps people, he despises violence. Then he lets his roaring laugh rise from deep in his throat.</p>
+    <p>It all began at school. Ben was the bully, feared by everyone, boys and girls alike. Until one Wednesday a boy, whose name he has long forgotten, holds out twenty marks to him: „Take this and spare me today." Ben takes the twenty, pats the boy's cheek almost tenderly and explains that next week it will be twenty again, „or you get a double beating, so to speak for lost joy of life, or call it interest". A few weeks later nobody prefers the beating any more.</p>
+    <p>This business model becomes a life's work. Ben is a good observer, and he carries a little black book with him. Into it goes everything that could help to control people. As a works council member in a pharmaceutical company, he hears the worries of the staff and the plans of the bosses, and everything ends up in the „little black one". Today someone else holds the strings at the computer, and Ben plays them like a harp. He used to be a small fish, now he is a shark. Not a great white, he tells himself, but a megalodon.</p>
+    <p>He came to Berlin in 1990, and he is not happy about it. Paris, the pearl on the Seine, London, the diamond on the Thames, and Berlin? For Ben „the shithole on the Spree". We Berliners do not hold it against him, we have heard worse.</p>
+    <p>On his wall hangs a long row of hunting trophies, among them a lion and a rhino, and under each head a large photo of the Boss with his gun. Kim immediately thinks of the Washington Convention on endangered species. Ben thinks of something else. And sometimes, very rarely, of the old days: „Damn, back then I was still slim and handsome." He quickly shoos the thought away.</p>
+    <p>How far Ben goes when someone gets in his way, and whether Kim's agency stands a chance against a megalodon, you will find in the book and the e-book. Here I will only say this much: we have by no means seen the last of Ben.</p>
+
+    <p class="signature">Yours,
+      <span class="name">Heribert Lange</span>
+    </p>
+  </div>
+
+  <details class="changelog">
+    <summary>What exactly has changed <span class="chev">›</span></summary>
+    <div class="changelog-inner">
+      <p style="color:var(--text-muted);font-style:italic;margin:14px 0 4px;">For everyone who would like to know every detail, the technical list of changes since the last newsletter.</p>
+
+      <h3>1. Children's books</h3>
+      <ul>
+        <li>Volume 09 „The Blackbird, Family and the Cherry Tree" published on November 1st, with order link and video</li>
+        <li>E-book for volume 08 added with order link</li>
+        <li>E-book for volume 09 added with order link</li>
+        <li>Season overview: preview of all volumes 10 to 21 with cover image and release date (December 2026 to November 2027)</li>
+        <li>Season 2 „Waldemar the Owl and the Animals of the Farm" announced with its own image and page, volume 02-01 from December 1st, 2027</li>
+        <li>Home page: badge changed to „Volume 01-09 is out"</li>
+      </ul>
+
+      <h3>2. Reader reviews</h3>
+      <ul>
+        <li>New English and Chinese versions of the reader reviews, with a note that they are translated from German</li>
+        <li>German page with language flags to the new versions</li>
+      </ul>
+
+      <h3>3. Asia travelogue</h3>
+      <ul>
+        <li>Texts of all 33 parts corrected (spelling, sentence structure), with subheadings and paragraphs</li>
+        <li>Parts 01, 02 and 23 completed, part 25 with a new text, part 33 extended with the onward flight</li>
+        <li>All 12 translations brought up to date with the new German text</li>
+      </ul>
+
+      <h3>4. Findability and technology</h3>
+      <ul>
+        <li>Sitemap extended with the new pages</li>
+        <li>Five images that were no longer used removed</li>
+      </ul>
+
+      <h3>5. Reader archive, these pages here</h3>
+      <ul>
+        <li>New game Sudoku (4×4, 9×9, 16×16, five levels each) with read-aloud instructions and time brake, fifth tile in the Game Room</li>
+        <li>Solitaire 2.3: a button in the dead-end message takes back the lost moves, the fatal move flashes red</li>
+        <li>Newsletter No. 06 added, portrait of Ben Bogardt uploaded</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="back-btn-wrap">
+    <a href="rundbrief-05-eng.html" class="back-btn">← No. 05 · October</a>
+    <a href="index-eng.html" class="back-btn">Back to overview</a>
+  </div>
+</main>
+
+<footer>
+  <p class="footer-copy">© 2026 Heribert Lange · Berlin</p>
+</footer>
+</body>
+</html>
