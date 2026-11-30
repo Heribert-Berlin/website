@@ -6,7 +6,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="version" content="Solitaer 2.3 (2026-09-20)">
+  <meta name="version" content="Solitaer 2.4 (2026-11-30)">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Solitär · Heribert Lange</title>
   <meta name="robots" content="noindex">
@@ -346,7 +346,7 @@
   </div>
 
   <div class="stage">
-    <div class="board" id="board">
+    <div class="board" id="board" lang="de">  <!-- feste Sprache: sonst nimmt der Browser bei ZH breite chinesische Kartensymbole -->
       <div class="row-top">
         <div class="slot" id="stock"></div>
         <div class="slot waste-slot" id="waste"></div>
@@ -362,7 +362,7 @@
 
   <footer><a href="spiele.html" id="t-platform" style="color:var(--text-muted); text-decoration:underline; text-underline-offset:3px;">⌂ Spielezimmer</a> &nbsp;·&nbsp; © 2026 Heribert Lange</footer>
 
-  <div id="dragLayer"></div>
+  <div id="dragLayer" lang="de"></div>
   <canvas id="winCanvas"></canvas>
   <div class="win-box" id="winBox">
     <h2 id="t-win">Gewonnen!</h2>

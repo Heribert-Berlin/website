@@ -11,10 +11,14 @@
   <style>
     :root{
       --bg:#123026; --text:#eae3cf; --text-muted:#9fb8a6;
-      --accent:#e0b352; --header-bg:#0e2620; --border:rgba(224,178,82,0.28);
+      --accent:#e0b352; --header-bg:#0e2620; --border:rgba(var(--acc-rgb),0.28);
       --red:#b23b34; --jade:#1f7a5a;
       --tw:54px; --th:73px; --lift:7px;
     }
+    /* ---- Sprachfarben wie auf der uebrigen Website (DE Gold, EN Blau, ZH Amber); der gruene Spieltisch bleibt ---- */
+    html[lang="de"]{--bg:#393023; --text:#ede0c8; --text-muted:#a8987a; --accent:#d4b87a; --accent-hi:#e6cb90; --header-bg:#352918; --line:#8a6a2e; --acc-rgb:212,184,122; --hdr-rgb:53,41,24; --deep-rgb:22,17,10;}
+    html[lang="en"]{--bg:#212d45; --text:#dce4f0; --text-muted:#8898b0; --accent:#a8c0d8; --accent-hi:#c2d4e6; --header-bg:#1d273a; --line:#3d5a80; --acc-rgb:168,192,216; --hdr-rgb:29,39,58; --deep-rgb:12,16,26;}
+    html[lang="zh"]{--bg:#392323; --text:#f0e0d0; --text-muted:#c09080; --accent:#e8a040; --accent-hi:#f2b35a; --header-bg:#321b1b; --line:#8B1A1A; --acc-rgb:232,160,64; --hdr-rgb:50,27,27; --deep-rgb:20,12,12;}
     *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
     html,body{height:100%;}
     body{
@@ -29,7 +33,7 @@
 
     .topbar{
       position:relative; z-index:10; background:var(--header-bg);
-      border-bottom:2px solid var(--red);
+      border-bottom:2px solid var(--line);
       display:flex; align-items:center; justify-content:space-between;
       gap:12px; padding:10px 18px; flex-wrap:wrap;
     }
@@ -45,8 +49,8 @@
     }
     .btn:hover{border-color:var(--accent); color:var(--accent);}
     .btn.primary{color:var(--header-bg); background:var(--accent); border-color:var(--accent); font-weight:600;}
-    .btn.primary:hover{background:#ecc06a;}
-    .btn.active{color:var(--accent); border-color:var(--accent); background:rgba(224,178,82,0.14);}
+    .btn.primary:hover{background:var(--accent-hi);}
+    .btn.active{color:var(--accent); border-color:var(--accent); background:rgba(var(--acc-rgb),0.14);}
     .btn:disabled{opacity:.4; cursor:default;}
     .lang{display:flex; gap:4px;}
     .lang button{font-family:'Cinzel',serif; font-size:0.7rem; background:transparent; border:1px solid var(--border); color:var(--text-muted); border-radius:6px; padding:5px 9px; cursor:pointer; transition:.2s;}
@@ -56,7 +60,7 @@
     .subbar{
       position:relative; z-index:9; display:flex; align-items:center; justify-content:center;
       gap:10px 18px; flex-wrap:wrap; padding:9px 16px;
-      border-bottom:1px solid var(--border); background:rgba(14,38,32,0.6);
+      border-bottom:1px solid var(--border); background:rgba(var(--hdr-rgb),0.6);
     }
     .group{display:flex; gap:6px; align-items:center;}
     .group .label{font-size:0.75rem; color:var(--text-muted); letter-spacing:1px; margin-right:2px;}
@@ -110,13 +114,13 @@
     footer{position:relative; z-index:1; text-align:center; padding:9px; font-size:0.8rem; color:var(--text-muted); opacity:0.75; letter-spacing:1px;}
     footer a{color:var(--text-muted); text-decoration:underline; text-underline-offset:3px;}
 
-    .overlay{position:fixed; inset:0; z-index:7000; display:none; align-items:center; justify-content:center; flex-direction:column; gap:14px; background:rgba(8,18,14,0.55);}
+    .overlay{position:fixed; inset:0; z-index:7000; display:none; align-items:center; justify-content:center; flex-direction:column; gap:14px; background:rgba(var(--deep-rgb),0.55);}
     .overlay.show{display:flex;}
-    .spinner{width:46px; height:46px; border:4px solid rgba(224,178,82,0.25); border-top-color:var(--accent); border-radius:50%; animation:spin .8s linear infinite;}
+    .spinner{width:46px; height:46px; border:4px solid rgba(var(--acc-rgb),0.25); border-top-color:var(--accent); border-radius:50%; animation:spin .8s linear infinite;}
     @keyframes spin{to{transform:rotate(360deg);}}
     .overlay p{color:var(--text); letter-spacing:1px;}
 
-    .winbox{position:fixed; inset:0; z-index:7100; display:none; align-items:center; justify-content:center; flex-direction:column; gap:16px; background:rgba(8,18,14,0.5); text-align:center; padding:20px;}
+    .winbox{position:fixed; inset:0; z-index:7100; display:none; align-items:center; justify-content:center; flex-direction:column; gap:16px; background:rgba(var(--deep-rgb),0.5); text-align:center; padding:20px;}
     .winbox.show{display:flex;}
     .winbox .drag{font-size:3.4rem; animation:bob 1.7s ease-in-out infinite;}
     @keyframes bob{50%{transform:translateY(-9px);}}
@@ -130,7 +134,7 @@
     }
 
     /* ---- Anleitung / Kinderschutz ---- */
-    .scrim{position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(8,18,14,0.84);}
+    .scrim{position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(var(--deep-rgb),0.84);}
     .scrim.show{display:flex;}
     #guideModal{z-index:8000;} #medModal{z-index:8200;} #gateModal{z-index:8400;} #hardModal{z-index:8600;}
     .sheet{background:var(--header-bg); border:2px solid var(--accent); border-radius:14px; max-width:520px; width:100%; max-height:88vh; overflow:auto; padding:22px; box-shadow:0 18px 60px rgba(0,0,0,.6);}
