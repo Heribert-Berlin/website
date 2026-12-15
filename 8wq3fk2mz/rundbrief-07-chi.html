@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>通訊 第 07 期 · 2026 年 12 月 · Heribert Lange</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#392323; --text:#f0e0d0; --text-muted:#c09080; --accent:#e8a040;
+      --header-bg:#321b1b; --border:rgba(232,160,64,0.25); --card:#46291c;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:'Cormorant Garamond','Noto Serif TC',Georgia,serif;
+      background:var(--bg); color:var(--text); min-height:100vh; line-height:1.85;
+    }
+    body::before {
+      content:''; position:fixed; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events:none; z-index:0; opacity:0.4;
+    }
+    header {
+      position:relative; z-index:10; background:var(--header-bg);
+      border-bottom:1px solid var(--border); padding:44px 20px 28px; text-align:center;
+    }
+    .header-deco { display:flex; align-items:center; justify-content:center; gap:20px; margin-bottom:16px; }
+    .header-deco-line { flex:1; max-width:120px; height:1px; background:linear-gradient(90deg,transparent,var(--accent)); }
+    .header-deco-line.right { background:linear-gradient(90deg,var(--accent),transparent); }
+    .header-deco-diamond { width:8px; height:8px; background:var(--accent); transform:rotate(45deg); }
+    header h1 { font-family:'Cinzel',serif; font-size:2.2rem; font-weight:400; color:var(--accent); letter-spacing:5px; }
+    header .subtitle { margin-top:10px; font-size:0.78rem; letter-spacing:3px; color:var(--text-muted); text-transform:uppercase; }
+    .lang-switch { display:flex; justify-content:center; gap:10px; margin-top:22px; flex-wrap:wrap; }
+    .lang-switch a, .lang-switch span {
+      padding:6px 16px; border:1px solid var(--border); border-radius:20px;
+      font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:2px;
+      text-decoration:none; color:var(--text-muted); transition:border-color .2s,color .2s;
+    }
+    .lang-switch a:hover { border-color:var(--accent); color:var(--accent); }
+    .lang-switch .active { background:var(--accent); color:var(--header-bg); border-color:var(--accent); }
+    .main { position:relative; z-index:1; padding:56px 28px 40px; max-width:720px; margin:0 auto; }
+    .letter-title { font-family:'Cinzel','Noto Serif TC',serif; font-size:1.7rem; font-weight:400; color:var(--accent); text-align:center; letter-spacing:1px; margin-bottom:10px; }
+    .letter-sub { text-align:center; color:var(--text-muted); font-style:italic; font-size:1.1rem; margin-bottom:14px; }
+    .letter-date { text-align:center; font-size:0.74rem; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); opacity:0.8; margin-bottom:40px; }
+    .letter-body p { font-size:1.12rem; margin-bottom:22px; }
+    .letter-body h2 {
+      font-family:'Cinzel','Noto Serif TC',serif; font-size:1.15rem; font-weight:600; color:var(--accent);
+      letter-spacing:1px; margin:38px 0 14px;
+    }
+    .letter-body a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--border); }
+    .letter-body a:hover { border-bottom-color:var(--accent); }
+    .signature { margin-top:36px; font-style:italic; color:var(--text); }
+    .signature .name { font-family:'Cinzel',serif; font-style:normal; color:var(--accent); letter-spacing:2px; display:block; margin-top:4px; }
+    /* 第二封信——低調的引導行 */
+    .section-divider { width:80px; height:1px; background:var(--border); margin:56px auto 38px; }
+    .lead-in {
+      text-align:center; font-style:italic; font-size:1.15rem;
+      color:var(--text-muted); margin:0 0 34px; letter-spacing:0.5px;
+    }
+    .kim-portrait {
+      display:block; width:210px; height:210px; object-fit:cover;
+      border-radius:14px; margin:6px auto 30px;
+      border:1px solid var(--border); box-shadow:0 8px 26px rgba(0,0,0,0.55);
+    }
+    /* 可展開的更動清單 */
+    details.changelog {
+      margin-top:48px; background:var(--card); border:1px solid var(--border);
+      border-radius:10px; padding:0 26px; overflow:hidden;
+    }
+    details.changelog summary {
+      cursor:pointer; list-style:none; padding:22px 0; font-family:'Cinzel','Noto Serif TC',serif;
+      font-size:0.92rem; letter-spacing:2px; color:var(--accent); display:flex;
+      align-items:center; justify-content:space-between;
+    }
+    details.changelog summary::-webkit-details-marker { display:none; }
+    details.changelog summary .chev { transition:transform .25s; font-size:1.1rem; }
+    details.changelog[open] summary .chev { transform:rotate(90deg); }
+    .changelog-inner { padding:4px 0 28px; border-top:1px solid var(--border); }
+    .changelog-inner h3 { font-family:'Cinzel','Noto Serif TC',serif; font-size:0.86rem; color:var(--text); letter-spacing:1px; margin:22px 0 8px; }
+    .changelog-inner ul { list-style:none; padding:0; margin:0 0 4px; }
+    .changelog-inner li { position:relative; padding-left:20px; font-size:1.0rem; color:var(--text-muted); margin-bottom:7px; line-height:1.6; }
+    .changelog-inner li::before { content:'·'; position:absolute; left:6px; color:var(--accent); }
+    .changelog-inner code { font-family:'Courier New',monospace; font-size:0.82rem; color:var(--accent); opacity:0.85; }
+    .back-btn-wrap { text-align:center; margin-top:48px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+    .back-btn {
+      display:inline-block; padding:10px 26px; border:1px solid var(--border); border-radius:22px;
+      color:var(--text-muted); text-decoration:none; font-family:'Cinzel','Noto Serif TC',serif;
+      font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; transition:border-color .2s,color .2s;
+    }
+    .back-btn:hover { border-color:var(--accent); color:var(--accent); }
+    footer { position:relative; z-index:1; border-top:1px solid var(--border); padding:24px; text-align:center; margin-top:56px; }
+    .footer-copy { font-size:0.75rem; color:var(--text-muted); letter-spacing:1px; opacity:0.6; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+    header { animation:fadeUp .6s ease both; }
+    .main { animation:fadeUp .6s ease .1s both; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-deco">
+    <div class="header-deco-line"></div>
+    <div class="header-deco-diamond"></div>
+    <div class="header-deco-line right"></div>
+  </div>
+  <h1>Heribert Lange</h1>
+  <p class="subtitle">通訊 第 07 期</p>
+  <div class="lang-switch">
+    <a href="rundbrief-07.html">Deutsch</a>
+    <a href="rundbrief-07-eng.html">English</a>
+    <span class="active">繁體中文</span>
+  </div>
+</header>
+
+<main class="main">
+  <h2 class="letter-title">瓦爾德馬爾走向國際</h2>
+  <p class="letter-sub">自十一月中旬以來，heribert-berlin.de 上的新動態</p>
+  <p class="letter-date">2026 年 12 月 15 日</p>
+  <div class="letter-body">
+    <p>親愛的讀者們：</p>
+    <p>十二月我為您準備了一個驚喜，特別是給所有用英文或中文讀我文字的朋友：貓頭鷹瓦爾德馬爾現在也會說您的語言了，在影片裡。此外，瓦爾德馬爾的森林又多了一個家庭，<a href="spiele.html">遊戲室</a>裡有一份聖誕禮物等著您，往下看，我還要向您介紹一位在平安夜過生日的女士。</p>
+    <p>對許多讀者來說，瓦爾德馬爾至今只是德文世界裡的樂趣。現在不一樣了：從現在起，瓦爾德馬爾的故事也有英文版和中文版，不過只有影片。書籍仍然只出德文版。</p>
+    <p>第一部是第 01-01 冊《貓頭鷹瓦爾德馬爾與森林裡的動物》。英文版自 12 月 13 日起已經上線，中文版將在 12 月 20 日推出。之後每個星期日都有新影片，英文和中文輪流推出，直到四月底，目前已出版的十冊都能以兩種語言觀看。在我的網站上，瓦爾德馬爾也有了<a href="../kinderbuch-chi.html">自己的英文和中文頁面</a>，列出所有冊數和影片推出的日期。</p>
+    <p>同樣是新的：我的兒童頻道上的短影片，也就是瓦爾德馬爾故事的精彩片段，有三種語言。每週都有新的一集，星期一是德文，星期四是英文，星期六是中文。12 月 14 日從德文開始，英文自 12 月 17 日起，中文自 12 月 19 日起。</p>
+    <h2>貓頭鷹瓦爾德馬爾：第 10 冊出版了</h2>
+    <p>12 月 1 日，<a href="../kinderbuch-01-10-chi.html">《狼家族與白蠟樹》</a>（德文書名：Der Wolf, Familie und die Esche）出版了。沃夫岡和薇瑪帶領著他們的狼群，因為狼群其實就是一個大家庭。在一棵老白蠟樹的樹根下，班恩、貝洛和貝歐出生了。只有貝洛怎麼也學不會嚎叫，他一開口總是發出「汪！」的一聲，而正是這一聲，在健行的人帶著狗經過時警告了全家。孩子們順便學到，狼其實根本不是對著月亮嚎叫。一如往常，我的兒童頻道上有對應的影片。德文版電子書也已經推出，售價 9.99 歐元。</p>
+    <h2>接下來</h2>
+    <p>1 月 1 日將出版第 11 冊《獾家族與榆樹》（德文書名：Der Dachs, Familie und die Ulme）。而早在 12 月 21 日，您還會再收到我的一封信：一份聖誕通訊，帶來有聲書的最新消息。</p>
+    <h2>遊戲室裡的聖誕禮物：麻將</h2>
+    <p>這次聖誕樹下放的是一款給大人玩的遊戲：麻將，用中國牌張玩的經典消除遊戲。您要找出兩張相同、而且沒有被擋住的牌，一步一步把整堆牌清空。共有四種排列，其中包括龍和烏龜，還有三套不同的牌面。卡住的時候可以重新洗牌，遊戲始終保證有解。遊戲說明會用德文、英文和中文朗讀。孩子們早就有了他們的瓦爾德馬爾麻將，現在經典版就擺在它旁邊。</p>
+    <h2>一如往常：請幫忙轉告</h2>
+    <p>如果您喜歡這份通訊，歡迎轉寄出去。任何人都可以在<a href="../newsletter.html">訂閱頁面</a>報名。若您有話想對我說，直接回覆這封信就好，每一封回信我都會讀。</p>
+    <p class="signature">祝您和家人聖誕快樂，平安喜樂。謝謝您一路相伴！<br>
+      您的
+      <span class="name">Heribert Lange</span>
+    </p>
+  </div>
+  <div class="section-divider"></div>
+  <p class="lead-in">現在，來認識一位即將過生日的人……</p>
+  <h2 class="letter-title">容我介紹，我們的 Emma Peel：<br>Emma Paula Johanna Rainers</h2>
+  <p class="letter-sub">給讀者的一封信</p>
+  <img class="kim-portrait" src="emma-rainers.jpg" alt="Emma Paula Johanna Rainers，肖像">
+  <div class="letter-body">
+    <p>親愛的讀者們：</p>
+    <p>六封信以來，我向您介紹的幾乎都是男人，只有一位錢班妮例外。今天我要改變這一點，而且挑這個時候並非偶然。這位女士再過幾天就要過生日了，就在平安夜。</p>
+    <p>Emma Paula Johanna Rainers，娘家姓 Wahlburg，1979 年 12 月 24 日出生，一出生就落在柏林的一間共居公寓裡。她很了解自己的母親。她不認識自己的父親。公寓裡除了女人，還住著許多男人，其中任何一位都可能是她的父親。</p>
+    <p>同一年，柏林第一次舉辦同志遊行「克里斯多福街日」，隊伍穿過整座城市，公寓裡的人覺得這不可能是巧合。此後每一次遊行他們都沒有缺席，這屬於一種平等的信念，大家不會為此多談。聖誕節在那裡的分量，比不上在體面的中產人家客廳裡。儘管如此，Emma 仍是所有人的聖誕天使。</p>
+    <p>她的綽號也是那時的老朋友取的：Emma Peel。年紀夠大的人都還記得英國影集《復仇者》，以及那位比壞人更聰明、比大多數男人更敏捷的女子。公寓裡的人常拿這個綽號逗她。他們說得也不算全錯。</p>
+    <p>Emma 成了一名調查記者。別人寧願不看的地方，她偏要挖下去，而且不容易被甩開。只有一個故事她始終沒能查清楚，偏偏就是她自己的：她的父親是誰，她至今仍不知道。後來她嫁給了金融分析師 Fritz Rainers，世界從此不同。Emma 享受著她的幸福，繼續工作，卻也一點一點地與老朋友、與那間公寓、與當年的另類圈子漸行漸遠。有一天她問自己，是不是把自己太侷限在這段婚姻裡了。對此，她沒有簡單的答案。</p>
+    <p>Emma 最突出的地方，是一眼看不出來的：她不會崩潰。當周圍的一切開始滑落，她保持冷靜，思考，然後撐下去。</p>
+    <p>她是怎麼捲入 Kim 的案子，又在其中做成了什麼，都寫在書裡和電子書裡。我只透露一點：Emma Peel 這個綽號，她當之無愧。</p>
+    <p>親愛的 Emma，祝妳生日快樂。</p>
+    <p class="signature">您的
+      <span class="name">Heribert Lange</span>
+    </p>
+  </div>
+  <details class="changelog">
+    <summary>具體改動內容 <span class="chev">›</span></summary>
+    <div class="changelog-inner">
+      <p style="color:var(--text-muted);font-style:italic;margin:14px 0 4px;">給想知道所有細節的人：自上一期通訊以來的技術改動清單。</p>
+      <h3>1. 童書</h3>
+      <ul>
+        <li>第 10 冊《狼家族與白蠟樹》於 12 月 1 日出版，附訂購連結和影片</li>
+        <li>補上第 10 冊電子書的 ISBN</li>
+        <li>首頁：標記改為「第 01-10 冊已出版」</li>
+        <li>第 01-01 冊的封面圖去掉了條碼</li>
+      </ul>
+      <h3>2. 瓦爾德馬爾的英文版和中文版</h3>
+      <ul>
+        <li>28 個新頁面：童書總覽、第一季、各季總覽以及第 01-01 至 01-10 冊，各有英文版和中文版</li>
+        <li>英文版第 01-01 冊影片已連結，其餘各冊標出影片推出日期</li>
+        <li>每冊頁面都註明：書籍僅有德文版，並附訂購連結</li>
+        <li>德文童書頁面加上通往新版本的語言旗幟，每種語言都有自己的邊框顏色</li>
+        <li>英文和中文首頁連到新的童書頁面</li>
+      </ul>
+      <h3>3. 更容易被找到與技術調整</h3>
+      <ul>
+        <li>網站地圖補上 28 個新頁面</li>
+        <li>中文：瓦爾德馬爾的名字全面統一</li>
+      </ul>
+      <h3>4. 讀者檔案庫，就是這些頁面</h3>
+      <ul>
+        <li>新遊戲麻將（經典版）：四種排列、三套牌面、朗讀說明，遊戲室第六格</li>
+        <li>遊戲室重新排列：每排兩格，兒童版在左</li>
+        <li>接龍 2.4：中文版的撲克牌符號恢復正常寬度</li>
+        <li>數獨和瓦爾德馬爾麻將採用德文、英文、中文的語言色彩</li>
+        <li>新增第 07 期通訊，上傳 Emma Rainers 的肖像</li>
+      </ul>
+    </div>
+  </details>
+  <div class="back-btn-wrap">
+    <a href="rundbrief-06-chi.html" class="back-btn">← 第 06 期 · 十一月</a>
+    <a href="index-chi.html" class="back-btn">返回總覽</a>
+  </div>
+</main>
+
+<footer>
+  <p class="footer-copy">© 2026 Heribert Lange · Berlin</p>
+</footer>
+</body>
+</html>

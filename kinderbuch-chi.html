@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta name="google-site-verification" content="6Atqb-QEQbFNjF5s1w-CIpkFZ9yjlRt1UflH0hwADZM" />
+    <meta property="og:title" content="兒童讀物 – 赫里伯特·蘭格" />
+    <meta property="og:description" content="貓頭鷹瓦爾德馬爾與森林裡的動物：赫里伯特·蘭格的兒童讀物與影片，為小讀者帶來森林中的冒險。" />
+    <meta property="og:image" content="https://www.heribert-berlin.de/images/og-kinderbuch.jpg?v=3" />
+    <meta property="og:url" content="https://www.heribert-berlin.de/kinderbuch-chi.html" />
+    <link rel="canonical" href="https://www.heribert-berlin.de/kinderbuch-chi.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Heribert Lange" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://www.heribert-berlin.de/images/og-kinderbuch.jpg?v=3" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" href="favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>兒童讀物 – 赫里伯特·蘭格</title>
+  <style>
+    :root {
+      --bg: #213d1c;
+      --card: #294b25;
+      --text: #dff0d8;
+      --text-muted: #7aa870;
+      --accent: #50a050;
+      --header-bg: #193917;
+      --border: rgba(80,160,80,0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Georgia, 'Times New Roman', serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    header { background: var(--header-bg); color: var(--accent); padding: 40px 20px; text-align: center; border-bottom: 1px solid var(--border); letter-spacing: 2px; }
+    header h1 { font-size: 2.2rem; font-weight: normal; }
+    header p { color: var(--text-muted); margin-top: 8px; font-size: 0.95rem; letter-spacing: 3px; }
+
+    .lang-buttons { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 16px; z-index: 100; }
+    .lang-btn { width: 56px; height: 56px; border-radius: 8px; overflow: hidden; border: 2px solid rgba(255,255,255,0.15); box-shadow: 0 3px 12px rgba(0,0,0,0.5); transition: transform 0.2s, border-color 0.2s; text-decoration: none; display: block; position: relative; }
+    .lang-btn:hover { transform: scale(1.08); border-color: var(--accent); }
+    .lang-note { color: var(--text-muted); font-size: 0.7rem; letter-spacing: 1px; text-align: center; margin-top: 6px; line-height: 1.4; max-width: 60px; }
+    .flag-en { background: #012169; position: relative; }
+    .flag-en svg { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+    .flag-cn { background: #DE2910; position: relative; display: flex; align-items: center; justify-content: center; }
+    .flag-cn .stars { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 22px; color: #FFDE00; }
+    .flag-cn .small-stars { position: absolute; top: 6px; right: 6px; font-size: 9px; color: #FFDE00; display: flex; flex-direction: column; gap: 1px; align-items: center; }
+
+    .container { padding: 40px 100px 40px 20px; max-width: 1400px; margin: 0 auto; }
+    .content-card { background: var(--card); padding: 30px 36px; border-radius: 10px; box-shadow: 0 4px 24px rgba(0,0,0,0.4); border: 1px solid var(--border); display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+
+    .content-img { flex: 1; }
+    .content-img img { width: 100%; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,0.5); }
+
+    .content-text { flex: 1; min-width: 280px; }
+    .content-text h2 { color: var(--accent); font-size: 1.1rem; font-weight: normal; letter-spacing: 1px; margin-bottom: 20px; white-space: nowrap; }
+    .content-text p { color: var(--text-muted); line-height: 1.9; font-size: 1rem; margin-bottom: 16px; }
+    .content-text p strong { color: var(--text); font-weight: normal; font-style: italic; }
+
+    .btn-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+    @keyframes btn-glow {
+      0%, 100% { box-shadow: 0 0 6px rgba(80,160,80,0.4); border-color: var(--accent); color: var(--accent); }
+      50% { box-shadow: 0 0 16px rgba(80,160,80,0.9); border-color: #90d890; color: #90d890; }
+    }
+    .mehr-btn { display: inline-block; padding: 12px 28px; border: 1px solid var(--accent); color: var(--accent); border-radius: 5px; text-decoration: none; font-size: 0.95rem; letter-spacing: 1px; transition: background 0.2s, color 0.2s; font-family: Georgia, serif; animation: btn-glow 1.8s ease-in-out infinite; }
+    .mehr-btn:hover { background: var(--accent); color: #193917; animation: none; }
+    .back-btn { display: inline-block; padding: 12px 28px; border: 1px solid var(--border); color: var(--text-muted); border-radius: 5px; text-decoration: none; font-size: 0.95rem; letter-spacing: 1px; transition: border-color 0.2s, color 0.2s; font-family: Georgia, serif; }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    @media (max-width: 700px) { .content-img { flex: 0 0 100%; } }
+    .flag-de { background: #000; }
+    .flag-de svg { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+    body { font-family: 'Noto Serif TC', 'Noto Serif SC', 'SimSun', Georgia, serif; }
+    /* Sprachrahmen */
+    body { background: #392323; }
+    header { background: #321b1b; color: #e8a040; border-bottom-color: #e8a04040; }
+    header p { color: #c09080; }
+    .lang-home svg path { fill: #e8a040; }
+    .lang-home-wrap span { color: #e8a040 !important; }
+    footer { border-top-color: #e8a04040 !important; }
+    footer a { color: #c09080 !important; }
+    /* Ende Sprachrahmen */
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Heribert Lange</h1>
+  <p>兒童讀物 · 赫里伯特的兒童頻道</p>
+</header>
+
+<div class="lang-buttons">
+  <div>
+    <a href="kinderbuch.html" class="lang-btn flag-de" title="Deutsch">
+      <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="56" height="19" fill="#000000"/>
+        <rect x="0" y="19" width="56" height="19" fill="#DD0000"/>
+        <rect x="0" y="38" width="56" height="18" fill="#FFCE00"/>
+      </svg>
+    </a>
+  </div>
+  <div>
+    <a href="kinderbuch-eng.html" class="lang-btn flag-en" title="English">
+      <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+        <rect width="56" height="56" fill="#012169"/>
+        <line x1="0" y1="0" x2="56" y2="56" stroke="white" stroke-width="10"/>
+        <line x1="56" y1="0" x2="0" y2="56" stroke="white" stroke-width="10"/>
+        <line x1="0" y1="0" x2="56" y2="56" stroke="#CC0000" stroke-width="6"/>
+        <line x1="56" y1="0" x2="0" y2="56" stroke="#CC0000" stroke-width="6"/>
+        <rect x="22" width="12" height="56" fill="white"/>
+        <rect y="22" width="56" height="12" fill="white"/>
+        <rect x="24" width="8" height="56" fill="#CC0000"/>
+        <rect y="24" width="56" height="8" fill="#CC0000"/>
+      </svg>
+    </a>
+  </div>
+  <div class="lang-home-wrap" style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+    <a href="home-chi.html" class="lang-btn lang-home" title="Home" style="background:var(--card,#222);display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 56 56" width="42" height="42" xmlns="http://www.w3.org/2000/svg">
+        <path d="M28 10 L50 30 H44 V48 H12 V30 H6 Z" fill="var(--accent)"/>
+        <rect x="23" y="34" width="10" height="14" rx="1" fill="var(--card,#222)"/>
+      </svg>
+    </a>
+    <span style="font-size:0.72rem;letter-spacing:1px;color:var(--accent);font-family:Georgia,serif;line-height:1;">Home</span>
+  </div>
+</div>
+
+<div class="container">
+  <div class="content-card">
+
+    <div class="content-img">
+      <img src="HKK-INT-PIC.jpg" alt="赫里伯特·蘭格與兒童讀物">
+    </div>
+
+    <div class="content-text">
+      <h2>歡迎來到這個頻道</h2>
+
+      <div style="margin:8px 0 18px;">
+        <a href="kinderbuch-staffel1-chi.html" class="mehr-btn">▶ 前往影片與書籍</a>
+      </div>
+
+      <p>我叫赫里，誠摯邀請您和我一起，在兒童文學的世界裡走出新的道路。</p>
+
+      <p>在數位刺激快速而往往轉瞬即逝的時代，我選擇透過創造力帶來行動。您在這裡看到的不只是一段影片，而是連結數位觀看與實際體會的橋樑。</p>
+
+      <p><strong>這個理念簡單而一貫：</strong><br>
+      您在這裡看到的每一段影片，都有相對應的書，也可以說每一本書都有相對應的影片。無論是朗讀影片、有聲書，還是可以一起翻閱、拿在手上的紙本書，這些故事都不會被困在螢幕裡，而是直接走進兒童房和幼兒團體。<br>
+      影片現在也有中文版，書籍本身則以德文出版。</p>
+
+      <p><strong>可靠對我來說很重要：</strong><br>
+      每個月初，我們都會發表一個新作品。這樣就形成一個固定的節奏，讓您和孩子們可以期待。</p>
+
+      <p>我的目標是喚起好奇心，搭起一座橋樑：從被動的消費，走向主動地體驗故事。如果我們能一起展開這段冒險，我會非常高興。</p>
+
+      <p>請四處看看，發現目前的作品，讓我們在下個月初一起翻開下一個篇章。</p>
+
+      <div class="btn-row">
+        <a href="kinderbuch-staffel1-chi.html" class="mehr-btn">▶ 前往影片與書籍</a>
+        <a href="home-chi.html" class="back-btn">⌂ 返回首頁</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<footer style="border-top: 1px solid var(--border); padding: 20px; text-align: center; margin-top: 32px;">
+  <a href="datenschutz-chi.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;">隱私政策</a>
+</footer>
+</body>
+</html>

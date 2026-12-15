@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rundbrief Nr. 07 · Dezember 2026 · Heribert Lange</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#393023; --text:#ede0c8; --text-muted:#a8987a; --accent:#d4b87a;
+      --header-bg:#352918; --border:rgba(212,184,122,0.25); --card:#453217;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:'Cormorant Garamond','Noto Serif TC',Georgia,serif;
+      background:var(--bg); color:var(--text); min-height:100vh; line-height:1.85;
+    }
+    body::before {
+      content:''; position:fixed; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events:none; z-index:0; opacity:0.4;
+    }
+    header {
+      position:relative; z-index:10; background:var(--header-bg);
+      border-bottom:1px solid var(--border); padding:44px 20px 28px; text-align:center;
+    }
+    .header-deco { display:flex; align-items:center; justify-content:center; gap:20px; margin-bottom:16px; }
+    .header-deco-line { flex:1; max-width:120px; height:1px; background:linear-gradient(90deg,transparent,var(--accent)); }
+    .header-deco-line.right { background:linear-gradient(90deg,var(--accent),transparent); }
+    .header-deco-diamond { width:8px; height:8px; background:var(--accent); transform:rotate(45deg); }
+    header h1 { font-family:'Cinzel',serif; font-size:2.2rem; font-weight:400; color:var(--accent); letter-spacing:5px; }
+    header .subtitle { margin-top:10px; font-size:0.78rem; letter-spacing:3px; color:var(--text-muted); text-transform:uppercase; }
+    .lang-switch { display:flex; justify-content:center; gap:10px; margin-top:22px; flex-wrap:wrap; }
+    .lang-switch a, .lang-switch span {
+      padding:6px 16px; border:1px solid var(--border); border-radius:20px;
+      font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:2px;
+      text-decoration:none; color:var(--text-muted); transition:border-color .2s,color .2s;
+    }
+    .lang-switch a:hover { border-color:var(--accent); color:var(--accent); }
+    .lang-switch .active { background:var(--accent); color:var(--header-bg); border-color:var(--accent); }
+    .main { position:relative; z-index:1; padding:56px 28px 40px; max-width:720px; margin:0 auto; }
+    .letter-title { font-family:'Cinzel',serif; font-size:1.7rem; font-weight:400; color:var(--accent); text-align:center; letter-spacing:1px; margin-bottom:10px; }
+    .letter-sub { text-align:center; color:var(--text-muted); font-style:italic; font-size:1.1rem; margin-bottom:14px; }
+    .letter-date { text-align:center; font-size:0.74rem; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); opacity:0.8; margin-bottom:40px; }
+    .letter-body p { font-size:1.12rem; margin-bottom:22px; }
+    .letter-body h2 {
+      font-family:'Cinzel',serif; font-size:1.15rem; font-weight:600; color:var(--accent);
+      letter-spacing:1px; margin:38px 0 14px;
+    }
+    .letter-body a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--border); }
+    .letter-body a:hover { border-bottom-color:var(--accent); }
+    .signature { margin-top:36px; font-style:italic; color:var(--text); }
+    .signature .name { font-family:'Cinzel',serif; font-style:normal; color:var(--accent); letter-spacing:2px; display:block; margin-top:4px; }
+    /* Zweiter Brief – dezenter Übergang */
+    .section-divider { width:80px; height:1px; background:var(--border); margin:56px auto 38px; }
+    .lead-in {
+      text-align:center; font-style:italic; font-size:1.15rem;
+      color:var(--text-muted); margin:0 0 34px; letter-spacing:0.5px;
+    }
+    .kim-portrait {
+      display:block; width:210px; height:210px; object-fit:cover;
+      border-radius:14px; margin:6px auto 30px;
+      border:1px solid var(--border); box-shadow:0 8px 26px rgba(0,0,0,0.55);
+    }
+    /* Aufklappbare Änderungsliste */
+    details.changelog {
+      margin-top:48px; background:var(--card); border:1px solid var(--border);
+      border-radius:10px; padding:0 26px; overflow:hidden;
+    }
+    details.changelog summary {
+      cursor:pointer; list-style:none; padding:22px 0; font-family:'Cinzel',serif;
+      font-size:0.92rem; letter-spacing:2px; color:var(--accent); display:flex;
+      align-items:center; justify-content:space-between;
+    }
+    details.changelog summary::-webkit-details-marker { display:none; }
+    details.changelog summary .chev { transition:transform .25s; font-size:1.1rem; }
+    details.changelog[open] summary .chev { transform:rotate(90deg); }
+    .changelog-inner { padding:4px 0 28px; border-top:1px solid var(--border); }
+    .changelog-inner h3 { font-family:'Cinzel',serif; font-size:0.86rem; color:var(--text); letter-spacing:1px; margin:22px 0 8px; }
+    .changelog-inner ul { list-style:none; padding:0; margin:0 0 4px; }
+    .changelog-inner li { position:relative; padding-left:20px; font-size:1.0rem; color:var(--text-muted); margin-bottom:7px; line-height:1.6; }
+    .changelog-inner li::before { content:'·'; position:absolute; left:6px; color:var(--accent); }
+    .changelog-inner code { font-family:'Courier New',monospace; font-size:0.82rem; color:var(--accent); opacity:0.85; }
+    .back-btn-wrap { text-align:center; margin-top:48px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+    .back-btn {
+      display:inline-block; padding:10px 26px; border:1px solid var(--border); border-radius:22px;
+      color:var(--text-muted); text-decoration:none; font-family:'Cinzel',serif;
+      font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; transition:border-color .2s,color .2s;
+    }
+    .back-btn:hover { border-color:var(--accent); color:var(--accent); }
+    footer { position:relative; z-index:1; border-top:1px solid var(--border); padding:24px; text-align:center; margin-top:56px; }
+    .footer-copy { font-size:0.75rem; color:var(--text-muted); letter-spacing:1px; opacity:0.6; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+    header { animation:fadeUp .6s ease both; }
+    .main { animation:fadeUp .6s ease .1s both; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-deco">
+    <div class="header-deco-line"></div>
+    <div class="header-deco-diamond"></div>
+    <div class="header-deco-line right"></div>
+  </div>
+  <h1>Heribert Lange</h1>
+  <p class="subtitle">Rundbrief Nr. 07</p>
+  <div class="lang-switch">
+    <span class="active">Deutsch</span>
+    <a href="rundbrief-07-eng.html">English</a>
+    <a href="rundbrief-07-chi.html">繁體中文</a>
+  </div>
+</header>
+
+<main class="main">
+  <h2 class="letter-title">Waldemar geht international</h2>
+  <p class="letter-sub">Was sich seit Mitte November auf heribert-berlin.de getan hat</p>
+  <p class="letter-date">15. Dezember 2026</p>
+  <div class="letter-body">
+    <p>Liebe Leserinnen und Leser,</p>
+    <p>im Dezember habe ich eine Überraschung für Sie, besonders für alle, die mich auf Englisch oder Chinesisch lesen: Uhu Waldemar spricht jetzt auch Ihre Sprache, im Video. Außerdem ist Waldemars Wald wieder um eine Familie reicher, im <a href="spiele.html">Spielezimmer</a> liegt ein Weihnachtsgeschenk, und weiter unten stelle ich Ihnen eine Frau vor, die am Heiligabend Geburtstag hat.</p>
+    <p>Für viele von Ihnen war Waldemar bisher ein rein deutsches Vergnügen. Das ändert sich jetzt: Die Waldemar-Geschichten gibt es künftig auch auf Englisch und Chinesisch, allerdings nur als Video. Die Bücher erscheinen weiterhin nur auf Deutsch.</p>
+    <p>Den Anfang macht Band 01-01, „Waldemar the Owl and the Animals of the Forest“. Die englische Fassung ist seit dem 13. Dezember online, die chinesische folgt am 20. Dezember. Danach geht es jeden Sonntag weiter, abwechselnd auf Englisch und auf Chinesisch, bis Ende April alle zehn bisher erschienenen Bände in beiden Sprachen zu sehen sind. Auf meiner Website hat Waldemar dafür <a href="../kinderbuch-eng.html">eigene Seiten auf Englisch und Chinesisch</a> bekommen, mit allen Bänden und den Terminen, an denen die Videos erscheinen.</p>
+    <p>Neu sind auch die Shorts auf meinem Kinderkanal: kurze Ausschnitte aus den Waldemar-Geschichten, in allen drei Sprachen. Jede Woche gibt es einen neuen Teil, montags auf Deutsch, donnerstags auf Englisch und samstags auf Chinesisch. Los geht es am 14. Dezember auf Deutsch, die englischen folgen ab dem 17. und die chinesischen ab dem 19. Dezember.</p>
+    <h2>Uhu Waldemar: Band 10 ist da</h2>
+    <p>Am 1. Dezember ist <a href="../kinderbuch-01-10.html">„Der Wolf, Familie und die Esche“</a> erschienen. Wolfgang und Wilma führen ihr Rudel an, denn ein Wolfsrudel ist nichts anderes als eine große Familie. Unter den Wurzeln einer alten Esche kommen Ben, Bello und Beo zur Welt. Nur Bello will das Heulen nicht gelingen, bei ihm kommt immer ein „Wuff!“ heraus, und gerade das warnt die Familie, als Wanderer mit einem Hund vorbeikommen. Ganz nebenbei erfahren Kinder, dass Wölfe gar nicht den Mond anheulen. Das Video gibt es wie immer auf meinem Kinderkanal. Das E-Book gibt es auch schon, für 9,99 €.</p>
+    <h2>Wie es weitergeht</h2>
+    <p>Am 1. Januar erscheint Band 11, „Der Dachs, Familie und die Ulme“. Und schon am 21. Dezember bekommen Sie noch einmal Post von mir: einen Weihnachtsrundbrief mit Neuigkeiten zum Hörbuch.</p>
+    <h2>Ein Weihnachtsgeschenk im Spielezimmer: Mahjong</h2>
+    <p>Unter dem Baum liegt diesmal ein Spiel für die Großen: Mahjong, das klassische Legespiel mit chinesischen Steinen. Sie suchen zwei gleiche Steine, die frei liegen, und räumen so nach und nach den ganzen Stapel ab. Es gibt vier Formen, darunter Drache und Schildkröte, und drei verschiedene Steinsätze. Wer nicht weiterkommt, lässt die Steine neu mischen, das Spiel bleibt dabei immer lösbar. Die Anleitung wird vorgelesen, auf Deutsch, Englisch und Chinesisch. Die Kinder haben ihr Waldemar-Mahjong schon länger, jetzt steht die klassische Fassung gleich daneben.</p>
+    <h2>Und wie immer: weitersagen</h2>
+    <p>Wenn Ihnen dieser Rundbrief gefällt, leiten Sie ihn gern weiter. Anmelden kann sich jeder auf der <a href="../newsletter.html">Anmeldeseite</a>. Und wenn Sie mir etwas sagen möchten, antworten Sie einfach auf diese Mail, ich lese jede Antwort.</p>
+    <p class="signature">Ich wünsche Ihnen und Ihren Familien ein frohes und friedliches Weihnachtsfest. Danke, dass Sie dabei sind!<br>
+      Ihr
+      <span class="name">Heribert Lange</span>
+    </p>
+  </div>
+  <div class="section-divider"></div>
+  <p class="lead-in">Und nun zu einem Geburtstagskind …</p>
+  <h2 class="letter-title">Darf ich vorstellen, unsere Emma Peel:<br>Emma Paula Johanna Rainers</h2>
+  <p class="letter-sub">Ein Brief an meine Leser</p>
+  <img class="kim-portrait" src="emma-rainers.jpg" alt="Emma Paula Johanna Rainers, Porträt">
+  <div class="letter-body">
+    <p>Liebe Leserinnen und Leser,</p>
+    <p>sechs Briefe lang habe ich Ihnen fast nur Männer vorgestellt, eine Moneypenny ausgenommen. Das ändere ich heute, und der Zeitpunkt ist nicht zufällig gewählt. Die Frau, um die es geht, hat in wenigen Tagen Geburtstag, am Heiligen Abend.</p>
+    <p>Emma Paula Johanna Rainers, geborene Wahlburg, kam am 24. Dezember 1979 zur Welt, mitten hinein in eine Berliner WG. Ihre Mutter kennt sie gut. Ihren Vater kennt sie nicht. In der WG lebten außer den Frauen auch viele Männer, und jeder von ihnen hätte ihr Vater sein können.</p>
+    <p>Im selben Jahr zog in Berlin die erste CSD-Parade durch die Stadt, und in der WG fand man, dass das kein Zufall sein konnte. Keine einzige Parade wurde ausgelassen, das gehörte zu einem Verständnis von Gleichheit, über das man nicht lange redete. Weihnachten hatte dort nicht die Bedeutung, die es in gutbürgerlichen Wohnzimmern genoss. Emma war trotzdem der Weihnachtsengel für alle.</p>
+    <p>Die Kumpels von damals gaben ihr auch ihren Spitznamen: Emma Peel. Wer alt genug ist, erinnert sich an „Mit Schirm, Charme und Melone“ und an die Frau, die klüger war als die Gangster und schneller als die meisten Männer. Die WG hat Emma damit aufgezogen. Ganz falsch lagen sie nicht.</p>
+    <p>Emma wurde investigative Journalistin. Sie gräbt dort, wo andere lieber nicht hinsehen, und sie lässt sich nicht so leicht abschütteln. Nur eine Geschichte hat sie nie aufgeklärt, ausgerechnet ihre eigene: Wer ihr Vater war, weiß sie bis heute nicht. Dann heiratete sie Fritz Rainers, einen Finanzanalysten, und die Welt änderte sich. Emma genoss ihr Glück, arbeitete weiter und verlor dabei die alten Freunde, die WG und die alternative Szene von früher nach und nach aus den Augen. Irgendwann fragt sie sich selbst, ob sie sich zu sehr auf diese Ehe beschränkt hat. Eine einfache Antwort darauf hat sie nicht.</p>
+    <p>Was Emma auszeichnet, ist etwas, das man ihr nicht sofort ansieht: Sie bricht nicht. Wenn um sie herum alles ins Rutschen gerät, bleibt sie ruhig, denkt nach und hält durch.</p>
+    <p>Wie sie in Kims Fall gerät und was sie dort ausrichtet, steht im Buch und im E-Book. Ich verrate nur so viel: Emma Peel trägt ihren Spitznamen zu Recht.</p>
+    <p>Liebe Emma, alles Gute zum Geburtstag.</p>
+    <p class="signature">Ihr
+      <span class="name">Heribert Lange</span>
+    </p>
+  </div>
+  <details class="changelog">
+    <summary>Was sich genau geändert hat <span class="chev">›</span></summary>
+    <div class="changelog-inner">
+      <p style="color:var(--text-muted);font-style:italic;margin:14px 0 4px;">Für alle, die es ganz genau wissen möchten, die technische Änderungsliste seit dem letzten Rundbrief.</p>
+      <h3>1. Kinderbücher</h3>
+      <ul>
+        <li>Band 10 „Der Wolf, Familie und die Esche“ am 1. Dezember veröffentlicht, mit Bestelllink und Video</li>
+        <li>E-Book zu Band 10 mit ISBN ergänzt</li>
+        <li>Startseite: Badge auf „Band 01-10 ist erschienen“ umgestellt</li>
+        <li>Titelbild von Band 01-01 ohne Strichcode</li>
+      </ul>
+      <h3>2. Waldemar auf Englisch und Chinesisch</h3>
+      <ul>
+        <li>28 neue Seiten: Kinderbuch-Übersicht, Staffel 1, Staffel-Übersichten und die Bände 01-01 bis 01-10, je auf Englisch und Chinesisch</li>
+        <li>Video 01-01 auf Englisch verlinkt, alle weiteren Bände mit Erscheinungstermin der Videos</li>
+        <li>Hinweis auf jeder Bandseite: Das Buch gibt es nur auf Deutsch, mit Bestelllinks</li>
+        <li>Deutsche Kinderbuch-Seiten mit Sprachflaggen zu den neuen Fassungen, jede Sprache mit eigener Rahmenfarbe</li>
+        <li>Englische und chinesische Startseite verlinken die neuen Kinderbuch-Seiten</li>
+      </ul>
+      <h3>3. Auffindbarkeit und Technik</h3>
+      <ul>
+        <li>Sitemap um die 28 neuen Seiten ergänzt</li>
+        <li>Chinesisch: Waldemars Name überall einheitlich 瓦爾德馬爾</li>
+      </ul>
+      <h3>4. Leser-Archiv, diese Seiten hier</h3>
+      <ul>
+        <li>Neues Spiel Mahjong (klassisch): vier Formen, drei Steinsätze, vorgelesene Anleitung, sechste Kachel im Spielezimmer</li>
+        <li>Spielezimmer neu angeordnet: zwei Kacheln pro Reihe, Kinderfassung links</li>
+        <li>Solitär 2.4: Kartensymbole in der chinesischen Fassung wieder normal breit</li>
+        <li>Sudoku und Waldemar-Mahjong mit den Sprachfarben Deutsch, Englisch, Chinesisch</li>
+        <li>Rundbrief Nr. 07 ergänzt, Porträt von Emma Rainers hochgeladen</li>
+      </ul>
+    </div>
+  </details>
+  <div class="back-btn-wrap">
+    <a href="rundbrief-06.html" class="back-btn">← Nr. 06 · November</a>
+    <a href="index.html" class="back-btn">Zur Übersicht</a>
+  </div>
+</main>
+
+<footer>
+  <p class="footer-copy">© 2026 Heribert Lange · Berlin</p>
+</footer>
+</body>
+</html>

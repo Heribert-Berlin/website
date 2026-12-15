@@ -68,6 +68,15 @@
     .back-btn:hover { border-color: var(--accent); color: var(--accent); }
 
     @media (max-width: 650px) { .inhalt-grid { grid-template-columns: 1fr; } }
+    /* Sprachrahmen */
+    body { background: #423624; }
+    header { background: #3a2f18; color: #c8a96e; border-bottom-color: #c8a96e40; }
+    header p { color: #a89880; }
+    .lang-home svg path { fill: #c8a96e; }
+    .lang-home-wrap span { color: #c8a96e !important; }
+    footer { border-top-color: #c8a96e40 !important; }
+    footer a { color: #a89880 !important; }
+    /* Ende Sprachrahmen */
   </style>
 </head>
 <body>
@@ -79,7 +88,7 @@
 
 <div class="lang-buttons">
   <div>
-    <a href="home-eng.html" class="lang-btn flag-en" title="English">
+    <a href="kinderbuch-01-05-eng.html" class="lang-btn flag-en" title="English">
       <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
         <rect width="56" height="56" fill="#012169"/>
         <line x1="0" y1="0" x2="56" y2="56" stroke="white" stroke-width="10"/>
@@ -92,14 +101,12 @@
         <rect y="24" width="56" height="8" fill="#CC0000"/>
       </svg>
     </a>
-    <p class="lang-note">Nur auf Deutsch</p>
   </div>
   <div>
-    <a href="home-chi.html" class="lang-btn flag-cn" title="中文">
+    <a href="kinderbuch-01-05-chi.html" class="lang-btn flag-cn" title="中文">
       <div class="stars">★</div>
       <div class="small-stars"><span style="font-size:8px">★</span><span style="font-size:8px">★</span><span style="font-size:8px">★</span><span style="font-size:8px">★</span></div>
     </a>
-    <p class="lang-note">仅提供德文</p>
   </div>
   <div class="lang-home-wrap" style="display:flex;flex-direction:column;align-items:center;gap:3px;">
     <a href="index.html" class="lang-btn lang-home" title="Home" style="background:var(--card,#222);display:flex;align-items:center;justify-content:center;">
