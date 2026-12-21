@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Special Newsletter · Christmas 2026 · Heribert Lange</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#212d45; --text:#dce4f0; --text-muted:#8898b0; --accent:#a8c0d8;
+      --header-bg:#1d273a; --border:rgba(168,192,216,0.25); --card:#2a3a58;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:'Cormorant Garamond','Noto Serif TC',Georgia,serif;
+      background:var(--bg); color:var(--text); min-height:100vh; line-height:1.85;
+    }
+    body::before {
+      content:''; position:fixed; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events:none; z-index:0; opacity:0.4;
+    }
+    header {
+      position:relative; z-index:10; background:var(--header-bg);
+      border-bottom:1px solid var(--border); padding:44px 20px 28px; text-align:center;
+    }
+    .header-deco { display:flex; align-items:center; justify-content:center; gap:20px; margin-bottom:16px; }
+    .header-deco-line { flex:1; max-width:120px; height:1px; background:linear-gradient(90deg,transparent,var(--accent)); }
+    .header-deco-line.right { background:linear-gradient(90deg,var(--accent),transparent); }
+    .header-deco-diamond { width:8px; height:8px; background:var(--accent); transform:rotate(45deg); }
+    header h1 { font-family:'Cinzel',serif; font-size:2.2rem; font-weight:400; color:var(--accent); letter-spacing:5px; }
+    header .subtitle { margin-top:10px; font-size:0.78rem; letter-spacing:3px; color:var(--text-muted); text-transform:uppercase; }
+    .lang-switch { display:flex; justify-content:center; gap:10px; margin-top:22px; flex-wrap:wrap; }
+    .lang-switch a, .lang-switch span {
+      padding:6px 16px; border:1px solid var(--border); border-radius:20px;
+      font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:2px;
+      text-decoration:none; color:var(--text-muted); transition:border-color .2s,color .2s;
+    }
+    .lang-switch a:hover { border-color:var(--accent); color:var(--accent); }
+    .lang-switch .active { background:var(--accent); color:var(--header-bg); border-color:var(--accent); }
+    .main { position:relative; z-index:1; padding:56px 28px 40px; max-width:720px; margin:0 auto; }
+    .letter-title { font-family:'Cinzel',serif; font-size:1.7rem; font-weight:400; color:var(--accent); text-align:center; letter-spacing:1px; margin-bottom:10px; }
+    .letter-sub { text-align:center; color:var(--text-muted); font-style:italic; font-size:1.1rem; margin-bottom:14px; }
+    .letter-date { text-align:center; font-size:0.74rem; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); opacity:0.8; margin-bottom:40px; }
+    .letter-body p { font-size:1.12rem; margin-bottom:22px; }
+    .letter-body h2 {
+      font-family:'Cinzel',serif; font-size:1.15rem; font-weight:600; color:var(--accent);
+      letter-spacing:1px; margin:38px 0 14px;
+    }
+    .letter-body a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--border); }
+    .letter-body a:hover { border-bottom-color:var(--accent); }
+    .signature { margin-top:36px; font-style:italic; color:var(--text); }
+    .signature .name { font-family:'Cinzel',serif; font-style:normal; color:var(--accent); letter-spacing:2px; display:block; margin-top:4px; }
+    /* Second letter – subtle lead-in */
+    .section-divider { width:80px; height:1px; background:var(--border); margin:56px auto 38px; }
+    .lead-in {
+      text-align:center; font-style:italic; font-size:1.15rem;
+      color:var(--text-muted); margin:0 0 34px; letter-spacing:0.5px;
+    }
+    .kim-portrait {
+      display:block; width:210px; height:210px; object-fit:cover;
+      border-radius:14px; margin:6px auto 30px;
+      border:1px solid var(--border); box-shadow:0 8px 26px rgba(0,0,0,0.55);
+    }
+    /* Collapsible change log */
+    details.changelog {
+      margin-top:48px; background:var(--card); border:1px solid var(--border);
+      border-radius:10px; padding:0 26px; overflow:hidden;
+    }
+    details.changelog summary {
+      cursor:pointer; list-style:none; padding:22px 0; font-family:'Cinzel',serif;
+      font-size:0.92rem; letter-spacing:2px; color:var(--accent); display:flex;
+      align-items:center; justify-content:space-between;
+    }
+    details.changelog summary::-webkit-details-marker { display:none; }
+    details.changelog summary .chev { transition:transform .25s; font-size:1.1rem; }
+    details.changelog[open] summary .chev { transform:rotate(90deg); }
+    .changelog-inner { padding:4px 0 28px; border-top:1px solid var(--border); }
+    .changelog-inner h3 { font-family:'Cinzel',serif; font-size:0.86rem; color:var(--text); letter-spacing:1px; margin:22px 0 8px; }
+    .changelog-inner ul { list-style:none; padding:0; margin:0 0 4px; }
+    .changelog-inner li { position:relative; padding-left:20px; font-size:1.0rem; color:var(--text-muted); margin-bottom:7px; line-height:1.6; }
+    .changelog-inner li::before { content:'·'; position:absolute; left:6px; color:var(--accent); }
+    .changelog-inner code { font-family:'Courier New',monospace; font-size:0.82rem; color:var(--accent); opacity:0.85; }
+    .back-btn-wrap { text-align:center; margin-top:48px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+    .back-btn {
+      display:inline-block; padding:10px 26px; border:1px solid var(--border); border-radius:22px;
+      color:var(--text-muted); text-decoration:none; font-family:'Cinzel',serif;
+      font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; transition:border-color .2s,color .2s;
+    }
+    .back-btn:hover { border-color:var(--accent); color:var(--accent); }
+    footer { position:relative; z-index:1; border-top:1px solid var(--border); padding:24px; text-align:center; margin-top:56px; }
+    .footer-copy { font-size:0.75rem; color:var(--text-muted); letter-spacing:1px; opacity:0.6; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+    header { animation:fadeUp .6s ease both; }
+    .main { animation:fadeUp .6s ease .1s both; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-deco">
+    <div class="header-deco-line"></div>
+    <div class="header-deco-diamond"></div>
+    <div class="header-deco-line right"></div>
+  </div>
+  <h1>Heribert Lange</h1>
+  <p class="subtitle">Special Newsletter · Christmas</p>
+  <div class="lang-switch">
+    <a href="rundbrief-weihnachten-2026.html">Deutsch</a>
+    <span class="active">English</span>
+    <a href="rundbrief-weihnachten-2026-chi.html">繁體中文</a>
+  </div>
+</header>
+
+<main class="main">
+  <h2 class="letter-title">Three Christmas Presents</h2>
+  <p class="letter-sub">Christmas greetings from Berlin</p>
+  <p class="letter-date">December 21, 2026</p>
+  <div class="letter-body">
+    <p>Dear readers,</p>
+    <p>mail from me again already, and after not even a week. But Christmas is just around the corner, and I did not want to turn up there without any presents at all. I have brought three: something to listen to, something to join in with, and a lady who is better not kept waiting.</p>
+    <h2>The Christmas Present: The Audiobook Is Back</h2>
+    <p>The creative break is over! Part 5 of "One Last Cà phê" is finished and already lying under the tree. It will be unwrapped at the end of the year: in German on December 30 and in English on December 31, each at 12 noon (Berlin time) on my <a href="https://www.youtube.com/@heri_berlin" target="_blank" rel="noopener">YouTube channel</a> and, as always, free of charge.</p>
+    <p>And it does not end there. From now on, a new part will follow at the end of every month, each 15 to 20 minutes long. That is just enough for a good cup of Cà phê.</p>
+    <h2>Who Brings Along the Most Readers? The Great Reader Challenge</h2>
+    <p>This newsletter lives from being passed on. That is why I am starting a little challenge today, and all of you can take part.</p>
+    <p>Here is how it works: tell your friends, your family or your neighbours about this newsletter. For everyone who signs up at your invitation, you get one point. Anyone who is new may start inviting others and collecting points right away.</p>
+    <p>So that I know who the point belongs to, the sign-up page has been given a new field: "Invited by". The new reader simply enters your first and last name there. The field is optional. Anyone who finds their own way to us leaves it empty and is just as welcome.</p>
+    <p>Here is the way to the sign-up page: <a href="../newsletter.html">heribert-berlin.de/newsletter.html</a></p>
+    <p>The challenge runs until August 8, 2027. Every new reader counts who has confirmed the sign-up by email and is still with us on that day. Whoever has the most points then wins a book of mine. In the event of a tie, lots will be drawn. I will announce the winner in the anniversary newsletter, by name only if he or she is happy with that, of course.</p>
+    <p>So: who have you been meaning to write to again for a long time?</p>
+    <h2>Merry Christmas!</h2>
+    <p>A year is coming to an end in which you have given me your time, reading, listening and watching. For someone who tells stories, that is the most beautiful present of all. I thank you for it from the bottom of my heart.</p>
+    <p>If there is something you would like to tell me, simply reply to this email; I read every answer.</p>
+    <p>I wish you and your families a merry and peaceful Christmas, a few quiet days with a good cup of Cà phê, and a happy start to the new year. We will read, hear and see each other in 2027!</p>
+    <p class="signature">Yours,
+      <span class="name">Heribert Lange</span>
+    </p>
+  </div>
+  <div class="section-divider"></div>
+  <p class="lead-in">And now let us rise, please, the matriarch is entering the room …</p>
+  <h2 class="letter-title">May I introduce the matriarch:<br>Moïra Collins, née Kelly</h2>
+  <p class="letter-sub">A letter to my readers</p>
+  <img class="kim-portrait" src="moira-collins.jpg" alt="Moïra Collins, portrait">
+  <div class="letter-body">
+    <p>Dear readers,</p>
+    <p>there are three main characters in my novel. Kim and Nong you already know. Today comes the third, and she would probably have told me long ago that one does not keep a lady waiting like this.</p>
+    <p>Let us begin with the name. It is pronounced Mo-i-ra, in three syllables; the two dots on the i insist on it. Moira is an old Irish girl's name. But in Greek mythology the Moirai are also the three goddesses of fate who spin the thread of life, measure it and cut it in the end. Both suit her: the Irishwoman and the woman who holds the threads in her hand.</p>
+    <p>Moïra Kelly was born on 28 December 1935, the child of Irish immigrants. When war broke out in Europe, her father went back and never returned. It broke her mother, who slowly drank herself to death. What Moïra was left with is the name, and she is proud of it to this day. At heart she has always remained a Kelly.</p>
+    <p>At seventeen she typed up contracts in a New York estate agent's office. The other girls typed, Moïra read. That is how she came to understand that a building in this city is made not only of stone, but above all of paper. A few years later she bought the first one of her own.</p>
+    <p>Then came Calvin Collins, the love of her life. Among the Collinses, the men made their careers in the military and the women ran the business. Calvin rose to the rank of general; Moïra built a worldwide property empire for a clan that was rich to begin with. The two of them spent their best years in Berlin. That is where Calvin died in 2011, and that is where he is buried. Moïra went back to New York, but a piece of her heart stayed in Berlin.</p>
+    <p>Today Moïra is ninety. When she has decided something, it is decided. Objections are possible, but pointless. Anyone who would like to call her Grandma is told: "I find the term Grandma abominable; it makes me too old." And anyone who hugs her too cautiously learns that she is old, but not fragile.</p>
+    <p>In "One Last Cà phê" she calls the whole family together for her ninetieth birthday. I will not reveal here everything she decides before then. I will only say this much: afterwards, nothing is the way it was for the Collins family.</p>
+    <p>In the sequel, "One More Cà phê", which I am writing at the moment, Moïra plays an important part as well. There she tells Nong a story that she has hardly ever confided to anyone, because very few would believe her. It involves a slice of bread and honey, and someone who is very happy to take it.</p>
+    <p>And for anyone who would like to know where the family's wealth comes from: I am telling the story of what came before in two further novels under the title "The Rise of the Collinses and Blumenthals". The first, "Between Beer and Lead", is in progress and runs from 1840 to 1958. In it you will meet the seventeen-year-old Moïra at her typewriter, where with two tiny pencil dots she thwarts a deal that others already thought was settled. The second, "Between New York and Berlin", is planned. It begins in 1958 and leads right up to the threshold of "One Last Cà phê". That, then, is Moïra's great time.</p>
+    <p>You will like Moïra. And if not, I would not tell her so if I were you.</p>
+    <p class="signature">Yours,
+      <span class="name">Heribert Lange</span>
+    </p>
+  </div>
+  <div class="back-btn-wrap">
+    <a href="rundbrief-07-eng.html" class="back-btn">← No. 07 · December</a>
+    <a href="index-eng.html" class="back-btn">Back to overview</a>
+  </div>
+</main>
+
+<footer>
+  <p class="footer-copy">© 2026 Heribert Lange · Berlin</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>聖誕特別通訊 · 2026 · Heribert Lange</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#392323; --text:#f0e0d0; --text-muted:#c09080; --accent:#e8a040;
+      --header-bg:#321b1b; --border:rgba(232,160,64,0.25); --card:#46291c;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:'Cormorant Garamond','Noto Serif TC',Georgia,serif;
+      background:var(--bg); color:var(--text); min-height:100vh; line-height:1.85;
+    }
+    body::before {
+      content:''; position:fixed; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events:none; z-index:0; opacity:0.4;
+    }
+    header {
+      position:relative; z-index:10; background:var(--header-bg);
+      border-bottom:1px solid var(--border); padding:44px 20px 28px; text-align:center;
+    }
+    .header-deco { display:flex; align-items:center; justify-content:center; gap:20px; margin-bottom:16px; }
+    .header-deco-line { flex:1; max-width:120px; height:1px; background:linear-gradient(90deg,transparent,var(--accent)); }
+    .header-deco-line.right { background:linear-gradient(90deg,var(--accent),transparent); }
+    .header-deco-diamond { width:8px; height:8px; background:var(--accent); transform:rotate(45deg); }
+    header h1 { font-family:'Cinzel',serif; font-size:2.2rem; font-weight:400; color:var(--accent); letter-spacing:5px; }
+    header .subtitle { margin-top:10px; font-size:0.78rem; letter-spacing:3px; color:var(--text-muted); text-transform:uppercase; }
+    .lang-switch { display:flex; justify-content:center; gap:10px; margin-top:22px; flex-wrap:wrap; }
+    .lang-switch a, .lang-switch span {
+      padding:6px 16px; border:1px solid var(--border); border-radius:20px;
+      font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:2px;
+      text-decoration:none; color:var(--text-muted); transition:border-color .2s,color .2s;
+    }
+    .lang-switch a:hover { border-color:var(--accent); color:var(--accent); }
+    .lang-switch .active { background:var(--accent); color:var(--header-bg); border-color:var(--accent); }
+    .main { position:relative; z-index:1; padding:56px 28px 40px; max-width:720px; margin:0 auto; }
+    .letter-title { font-family:'Cinzel','Noto Serif TC',serif; font-size:1.7rem; font-weight:400; color:var(--accent); text-align:center; letter-spacing:1px; margin-bottom:10px; }
+    .letter-sub { text-align:center; color:var(--text-muted); font-style:italic; font-size:1.1rem; margin-bottom:14px; }
+    .letter-date { text-align:center; font-size:0.74rem; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); opacity:0.8; margin-bottom:40px; }
+    .letter-body p { font-size:1.12rem; margin-bottom:22px; }
+    .letter-body h2 {
+      font-family:'Cinzel','Noto Serif TC',serif; font-size:1.15rem; font-weight:600; color:var(--accent);
+      letter-spacing:1px; margin:38px 0 14px;
+    }
+    .letter-body a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--border); }
+    .letter-body a:hover { border-bottom-color:var(--accent); }
+    .signature { margin-top:36px; font-style:italic; color:var(--text); }
+    .signature .name { font-family:'Cinzel',serif; font-style:normal; color:var(--accent); letter-spacing:2px; display:block; margin-top:4px; }
+    /* 第二封信——低調的引導行 */
+    .section-divider { width:80px; height:1px; background:var(--border); margin:56px auto 38px; }
+    .lead-in {
+      text-align:center; font-style:italic; font-size:1.15rem;
+      color:var(--text-muted); margin:0 0 34px; letter-spacing:0.5px;
+    }
+    .kim-portrait {
+      display:block; width:210px; height:210px; object-fit:cover;
+      border-radius:14px; margin:6px auto 30px;
+      border:1px solid var(--border); box-shadow:0 8px 26px rgba(0,0,0,0.55);
+    }
+    /* 可展開的更動清單 */
+    details.changelog {
+      margin-top:48px; background:var(--card); border:1px solid var(--border);
+      border-radius:10px; padding:0 26px; overflow:hidden;
+    }
+    details.changelog summary {
+      cursor:pointer; list-style:none; padding:22px 0; font-family:'Cinzel','Noto Serif TC',serif;
+      font-size:0.92rem; letter-spacing:2px; color:var(--accent); display:flex;
+      align-items:center; justify-content:space-between;
+    }
+    details.changelog summary::-webkit-details-marker { display:none; }
+    details.changelog summary .chev { transition:transform .25s; font-size:1.1rem; }
+    details.changelog[open] summary .chev { transform:rotate(90deg); }
+    .changelog-inner { padding:4px 0 28px; border-top:1px solid var(--border); }
+    .changelog-inner h3 { font-family:'Cinzel','Noto Serif TC',serif; font-size:0.86rem; color:var(--text); letter-spacing:1px; margin:22px 0 8px; }
+    .changelog-inner ul { list-style:none; padding:0; margin:0 0 4px; }
+    .changelog-inner li { position:relative; padding-left:20px; font-size:1.0rem; color:var(--text-muted); margin-bottom:7px; line-height:1.6; }
+    .changelog-inner li::before { content:'·'; position:absolute; left:6px; color:var(--accent); }
+    .changelog-inner code { font-family:'Courier New',monospace; font-size:0.82rem; color:var(--accent); opacity:0.85; }
+    .back-btn-wrap { text-align:center; margin-top:48px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+    .back-btn {
+      display:inline-block; padding:10px 26px; border:1px solid var(--border); border-radius:22px;
+      color:var(--text-muted); text-decoration:none; font-family:'Cinzel','Noto Serif TC',serif;
+      font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; transition:border-color .2s,color .2s;
+    }
+    .back-btn:hover { border-color:var(--accent); color:var(--accent); }
+    footer { position:relative; z-index:1; border-top:1px solid var(--border); padding:24px; text-align:center; margin-top:56px; }
+    .footer-copy { font-size:0.75rem; color:var(--text-muted); letter-spacing:1px; opacity:0.6; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+    header { animation:fadeUp .6s ease both; }
+    .main { animation:fadeUp .6s ease .1s both; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-deco">
+    <div class="header-deco-line"></div>
+    <div class="header-deco-diamond"></div>
+    <div class="header-deco-line right"></div>
+  </div>
+  <h1>Heribert Lange</h1>
+  <p class="subtitle">聖誕特別通訊</p>
+  <div class="lang-switch">
+    <a href="rundbrief-weihnachten-2026.html">Deutsch</a>
+    <a href="rundbrief-weihnachten-2026-eng.html">English</a>
+    <span class="active">繁體中文</span>
+  </div>
+</header>
+
+<main class="main">
+  <h2 class="letter-title">三份聖誕禮物</h2>
+  <p class="letter-sub">來自柏林的聖誕問候</p>
+  <p class="letter-date">2026 年 12 月 21 日</p>
+  <div class="letter-body">
+    <p>親愛的讀者們：</p>
+    <p>我又來信了，距離上一封還不到一個星期。但聖誕節就在眼前，我可不想兩手空空地出現。我帶來了三份禮物：一份可以聽，一份可以參與，還有一位最好別讓她久等的女士。</p>
+    <h2>聖誕禮物：有聲書回來了</h2>
+    <p>創作休息期結束了！《最後一杯 Cà phê》第 5 部分已經完成，正躺在聖誕樹下。年底就會拆開：德文版在 12 月 30 日，英文版在 12 月 31 日，都是柏林時間中午 12 點，在我的 <a href="https://www.youtube.com/@heri_berlin" target="_blank" rel="noopener">YouTube 頻道</a>上，而且一如既往地免費。</p>
+    <p>而且不只如此。從現在起，每到月底都會推出新的一部分，每部分 15 到 20 分鐘。剛好夠喝一杯好 Cà phê。</p>
+    <h2>誰帶來最多讀者？讀者大挑戰</h2>
+    <p>這份通訊靠的是大家一傳十、十傳百。所以我今天要發起一個小小的挑戰，你們每一位都可以參加。</p>
+    <p>方法是這樣的：向朋友、家人或鄰居介紹這份通訊。每有一個人因您的邀請而訂閱，您就得到一分。新加入的讀者也可以馬上開始邀請別人，累積分數。</p>
+    <p>為了讓我知道這一分該算給誰，訂閱頁面多了一個新欄位：「邀請人」。新讀者只要在那裡填上您的姓名就可以了。這個欄位可填可不填。自己找到我們的人，留空即可，同樣歡迎。</p>
+    <p>訂閱請由此進入：<a href="../newsletter.html">heribert-berlin.de/newsletter.html</a></p>
+    <p>挑戰持續到 2027 年 8 月 8 日。凡是已透過電子郵件確認訂閱，而且到那一天仍在訂閱的新讀者，都算一分。屆時分數最高的人，可以贏得一本我的書。如果分數相同，就由抽籤決定。我會在週年紀念通訊中公布得主，當然，只有在本人同意的情況下才會寫出姓名。</p>
+    <p>那麼：您早就想再寫信給誰呢？</p>
+    <h2>聖誕快樂！</h2>
+    <p>這一年即將結束。在這一年裡，您把時間送給了我，閱讀、聆聽、觀看。對一個說故事的人來說，這是最美好的禮物。為此，我衷心感謝您。</p>
+    <p>如果您想對我說些什麼，直接回覆這封郵件就可以了，每一封回信我都會讀。</p>
+    <p>祝您和您的家人聖誕快樂、平安，有幾天安靜的日子，配上一杯好 Cà phê，並順利邁入新的一年。2027 年，我們繼續在書裡、聲音裡和影片裡相見！</p>
+    <p class="signature">您的
+      <span class="name">Heribert Lange</span>
+    </p>
+  </div>
+  <div class="section-divider"></div>
+  <p class="lead-in">現在請起立，女族長走進來了……</p>
+  <h2 class="letter-title">容我介紹，家族的女族長：<br>Moïra Collins，娘家姓 Kelly</h2>
+  <p class="letter-sub">給讀者的一封信</p>
+  <img class="kim-portrait" src="moira-collins.jpg" alt="Moïra Collins，肖像">
+  <div class="letter-body">
+    <p>親愛的讀者們：</p>
+    <p>我的小說裡有三位主角。Kim 和 Nong 您已經認識了。今天輪到第三位，她大概早就會對我說，讓一位女士等這麼久，是不應該的。</p>
+    <p>先從名字說起。它唸作 Mo-i-ra，分成三個音節，i 上面的那兩個點堅持要這樣唸。Moira 是一個古老的愛爾蘭女孩名。而在希臘神話中，摩伊賴（Moirai）也是三位命運女神，她們紡出生命之線，量出它的長度，最後將它剪斷。這兩層意思都很適合她：她是愛爾蘭人，也是把線握在手中的女人。</p>
+    <p>Moïra Kelly 生於 1935 年 12 月 28 日，是愛爾蘭移民的孩子。歐洲爆發戰爭時，她的父親回去了，從此再也沒有回來。她的母親因此崩潰，慢慢地把自己喝死了。留給 Moïra 的只有這個姓氏，她至今仍以它為榮。在心裡，她始終是 Kelly 家的人。</p>
+    <p>十七歲時，她在紐約一家房地產仲介公司打合約。別的女孩只是打字，Moïra 卻在讀。於是她明白了，在這座城市裡，一棟房子不只是石頭蓋成的，更是紙做成的。幾年後，她買下了屬於自己的第一棟。</p>
+    <p>後來，Calvin Collins 出現了，他是她一生的摯愛。在 Collins 家，男人在軍中發展，女人掌管生意。Calvin 一路升到將軍，Moïra 則為這個本來就很富有的家族建立起遍及全球的房地產帝國。兩人最美好的歲月是在柏林度過的。2011 年，Calvin 在那裡去世，也葬在那裡。Moïra 回到了紐約，但她的一部分心留在了柏林。</p>
+    <p>如今 Moïra 九十歲了。她決定了的事，就是決定了。可以反對，但沒有用。誰要是想叫她奶奶，就會聽到：「奶奶這個稱呼我覺得討厭極了，把我叫得太老了。」而誰要是擁抱她時太過小心，就會知道，她是老了，但並不脆弱。</p>
+    <p>在《最後一杯 Cà phê》裡，她為了自己的九十歲生日，把全家人都召集起來。在那之前她做了哪些決定，我在這裡不透露。只說一點：從那以後，Collins 家的一切都不再是從前的樣子。</p>
+    <p>在我正在寫的續集《再來一杯 Cà phê》裡，Moïra 同樣扮演重要的角色。她在書中對 Nong 講了一個故事，這個故事她至今幾乎沒有告訴過別人，因為很少有人會相信她。故事裡有一片塗了蜂蜜的麵包，還有一位很樂意接過它的傢伙。</p>
+    <p>如果您想知道這個家族的財富從何而來：我會用另外兩部小說來講述前傳，總書名是《Collins 與 Blumenthal 家族的崛起》。第一部《啤酒與鉛之間》正在寫作中，故事從 1840 年講到 1958 年。您會在書中遇見坐在打字機前的十七歲的 Moïra，她用兩個小小的鉛筆點，攪黃了一樁別人以為早已談妥的生意。第二部《紐約與柏林之間》正在計畫中。它從 1958 年開始，一直講到《最後一杯 Cà phê》的門前。那就是 Moïra 的黃金時代了。</p>
+    <p>您會喜歡 Moïra 的。萬一不喜歡，換作是我，可不會當面告訴她。</p>
+    <p class="signature">您的
+      <span class="name">Heribert Lange</span>
+    </p>
+  </div>
+  <div class="back-btn-wrap">
+    <a href="rundbrief-07-chi.html" class="back-btn">← 第 07 期 · 十二月</a>
+    <a href="index-chi.html" class="back-btn">返回總覽</a>
+  </div>
+</main>
+
+<footer>
+  <p class="footer-copy">© 2026 Heribert Lange · Berlin</p>
+</footer>
+</body>
+</html>
