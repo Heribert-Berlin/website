@@ -683,6 +683,7 @@ function commit(mut){
 
 function undo(){
   if(!history.length) return;
+  zurueckNotieren();
   S=JSON.parse(history.pop());
   render(); save();
   checkStuck();        // zurückgenommen heißt nicht automatisch, dass es weitergeht
@@ -1318,6 +1319,7 @@ function blinkeFehlzug(ids){
 }
 function rescueMoves(n){
   if(n<=0 || history.length<n) return;
+  zurueckNotieren();
   const i=history.length-n;
   const vorher=JSON.parse(history[i]);
   const nachher=(i+1<history.length) ? JSON.parse(history[i+1]) : S;
@@ -1330,9 +1332,29 @@ function rescueMoves(n){
   blinkeFehlzug(ids);
 }
 
+/* Meldungsprotokoll: die letzten 50 Meldungen samt Stellung, nur in diesem Browser (localStorage
+   "sol_log"), zum späteren Nachrechnen. Beim Talonblättern wird nur mitgezählt (n). */
+function meldungNotieren(msg){
+  try{
+    const log=JSON.parse(localStorage.getItem("sol_log")||"[]"), l=log[log.length-1], sig=stuckSig();
+    if(l && l.text===msg && l.sig===sig) l.n++;
+    else log.push({zeit:new Date().toLocaleString("de-DE"), text:msg, n:1, zurueck:"", sig, S});
+    localStorage.setItem("sol_log", JSON.stringify(log.slice(-50)));
+  }catch(e){}
+}
+function zurueckNotieren(){                  // wurde aus der gemeldeten Stellung heraus zurückgenommen?
+  try{
+    const log=JSON.parse(localStorage.getItem("sol_log")||"[]"), l=log[log.length-1];
+    if(!l || l.zurueck || l.sig!==stuckSig()) return;
+    l.zurueck=new Date().toLocaleString("de-DE");
+    localStorage.setItem("sol_log", JSON.stringify(log));
+  }catch(e){}
+}
+
 let toastT=null;
 function showToast(msg,ms,blink,aktion){
   const el=document.getElementById("toast"); if(!el) return;
+  meldungNotieren(msg);
   el.textContent=msg;
   if(aktion){                                  // Knopf rechts neben dem Text
     const b=document.createElement("button");
