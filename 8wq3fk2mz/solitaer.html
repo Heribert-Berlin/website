@@ -1219,12 +1219,13 @@ function solveFromCurrent(msCap,nodeCap){
     const out=[], later=[];
     const add=(arr,fn)=>{ const n=clone(s); fn(n); arr.push(n); };
 
-    // Fundament: Ass und Zwei sind nie ein Fehler, dann ist es der einzige Zug
+    // Fundament: Ass und Zwei sind nie ein Fehler, dann ist es der einzige Zug.
+    // Ausnahme: vom Abwurf bei "Ziehen: 3", denn das verschiebt, welche Karten danach oben liegen.
     const toF=[];
-    if(s.w.length){ const c=s.w[s.w.length-1]; if(rank(c)===s.f[suit(c)]+1) toF.push([c,n=>{ n.w.pop(); n.f[suit(c)]=rank(c); }]); }
+    if(s.w.length){ const c=s.w[s.w.length-1]; if(rank(c)===s.f[suit(c)]+1) toF.push([c,n=>{ n.w.pop(); n.f[suit(c)]=rank(c); },DRAW>1]); }
     for(let i=0;i<7;i++){ const col=s.cols[i]; if(!col.u.length) continue; const c=col.u[col.u.length-1];
       if(rank(c)===s.f[suit(c)]+1) toF.push([c,n=>{ const a=n.cols[i]; a.u.pop(); if(!a.u.length && a.d.length) a.u.push(a.d.pop()); n.f[suit(c)]=rank(c); }]); }
-    for(const [c,fn] of toF) if(rank(c)<=2){ const n=clone(s); fn(n); return [n]; }
+    for(const [c,fn,wahl] of toF) if(rank(c)<=2 && !wahl){ const n=clone(s); fn(n); return [n]; }
     for(const [,fn] of toF) add(out,fn);
 
     // Spielfeld: erst Züge, die eine verdeckte Karte aufdecken
